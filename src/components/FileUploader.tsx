@@ -3,12 +3,14 @@ import { DragEvent, ChangeEvent } from "react";
 
 const FileUploader = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [dragActive, setDragActive] = useState(false);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file !== undefined) {
       setSelectedFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
     }
   };
 
@@ -29,41 +31,47 @@ const FileUploader = () => {
     event.stopPropagation();
     setDragActive(false);
     const file = event.dataTransfer.files[0];
-    setSelectedFile(file);
+    if (file) {
+      setSelectedFile(file);
+      setPreviewUrl(URL.createObjectURL(file));
+    }
   };
 
   return (
-    <div>
-      <div
-        onDragOver={handleDragOver}
-        onDragLeave={handleDragLeave}
-        onDrop={handleDrop}
-        style={{
-          border: "2px dashed #aaa",
-          borderRadius: "8px",
-          padding: "20px",
-          textAlign: "center",
-          backgroundColor: dragActive ? "#f0f8ff" : "#fff",
-        }}
-      >
-        <p>Trascina un file qui o fai clic per sceglierne uno</p>
-        <input
-          type="file"
-          onChange={handleFileChange}
-          style={{ display: "none" }}
-          id="fileInput"
-        />
-        <label
-          htmlFor="fileInput"
-          style={{ cursor: "pointer", color: "#007bff" }}
+    <div className="w-full h-full border-dashed border border-slate-900">
+      {!previewUrl && (
+        <div
+          onDragOver={handleDragOver}
+          onDragLeave={handleDragLeave}
+          onDrop={handleDrop}
+          className={`w-full h-full flex flex-col justify-center text-center  bg-opacity-30 ${
+            dragActive ? "bg-blue-100" : "bg-white"
+          }`}
         >
-          Scegli un file
-        </label>
-      </div>
-      {selectedFile && (
-        <p style={{ marginTop: "10px" }}>
-          File selezionato: {selectedFile.name}
-        </p>
+          <p>Trascina un file qui o fai clic per sceglierne uno</p>
+          <input
+            type="file"
+            onChange={handleFileChange}
+            className="hidden"
+            id="fileInput"
+            accept="image/*" // Ensure only images can be selected
+          />
+          <label
+            htmlFor="fileInput"
+            className="text-blue-600 cursor-pointer block"
+          >
+            Scegli un file
+          </label>
+        </div>
+      )}
+      {previewUrl && (
+        <div className="flex items-center justify-center w-full h-full">
+          <img
+            src={previewUrl}
+            alt="Anteprima immagine"
+            className="max-w-[80%] max-h-[80%]"
+          />
+        </div>
       )}
     </div>
   );
