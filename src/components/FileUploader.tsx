@@ -1,16 +1,16 @@
-import { useState } from "react";
-import { DragEvent, ChangeEvent } from "react";
+import { DragEvent, ChangeEvent, useState } from "react";
 
-const FileUploader = () => {
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+interface Props {
+  setUrl: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+export const FileUploader = ({ setUrl }: Props) => {
   const [dragActive, setDragActive] = useState(false);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file !== undefined) {
-      setSelectedFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
+      setUrl(URL.createObjectURL(file));
     }
   };
 
@@ -32,49 +32,33 @@ const FileUploader = () => {
     setDragActive(false);
     const file = event.dataTransfer.files[0];
     if (file) {
-      setSelectedFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
+      setUrl(URL.createObjectURL(file));
     }
   };
 
   return (
-    <div className="w-full h-full border-dashed border border-slate-900">
-      {!previewUrl && (
-        <div
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-          className={`w-full h-full flex flex-col justify-center text-center  bg-opacity-30 ${
-            dragActive ? "bg-blue-100" : "bg-white"
-          }`}
-        >
-          <p>Trascina un file qui o fai clic per sceglierne uno</p>
-          <input
-            type="file"
-            onChange={handleFileChange}
-            className="hidden"
-            id="fileInput"
-            accept="image/*" // Ensure only images can be selected
-          />
-          <label
-            htmlFor="fileInput"
-            className="text-blue-600 cursor-pointer block"
-          >
-            Scegli un file
-          </label>
-        </div>
-      )}
-      {previewUrl && (
-        <div className="flex items-center justify-center w-full h-full">
-          <img
-            src={previewUrl}
-            alt="Anteprima immagine"
-            className="max-w-[80%] max-h-[80%]"
-          />
-        </div>
-      )}
+    <div
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      className={`w-full h-full flex flex-col justify-center text-center  bg-opacity-30 ${
+        dragActive ? "bg-blue-100" : "bg-white"
+      }`}
+    >
+      <p>Drag a file here or click to choose one.</p>
+      <input
+        type="file"
+        onChange={handleFileChange}
+        className="hidden"
+        id="fileInput"
+        accept="image/*" // Ensure only images can be selected
+      />
+      <label
+        htmlFor="fileInput"
+        className="text-slate-900 cursor-pointer block font-bold"
+      >
+        Choose a file
+      </label>
     </div>
   );
 };
-
-export default FileUploader;
