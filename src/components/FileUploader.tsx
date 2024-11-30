@@ -41,7 +41,7 @@ export const FileUploader = ({ setUrl }: Props) => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`w-full h-full flex flex-col justify-center text-center  bg-opacity-30 ${
+      className={`w-full h-full flex flex-col items-center justify-center bg-opacity-30 ${
         dragActive ? "bg-blue-100" : "bg-white"
       }`}
     >
@@ -54,8 +54,15 @@ export const FileUploader = ({ setUrl }: Props) => {
         accept="image/*" // Ensure only images can be selected
       />
       <label
+        tabIndex={0}
         htmlFor="fileInput"
-        className="text-slate-900 cursor-pointer block font-bold"
+        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            document.getElementById("fileInput")?.click();
+          }
+        }}
       >
         Choose a file
       </label>
