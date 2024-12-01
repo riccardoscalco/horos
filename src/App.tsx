@@ -14,7 +14,7 @@ function App() {
   const [frameWidth, setFrameWidth] = useState(30);
   const [isEyeDropperActive, activateEyeDropper] = useState(false);
 
-  const svgRef = useRef<SVGSVGElement>(null);
+  const svgRef = useRef<HTMLElement>(null);
 
   return (
     <>

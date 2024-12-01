@@ -1,7 +1,8 @@
 import { useState, useEffect, forwardRef, useRef } from "react";
-import domtoimage from "dom-to-image-more";
+// import domtoimage from "dom-to-image-more";
+import { toPng } from "html-to-image";
 
-export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
+export const EyeDropper = forwardRef<HTMLElement>((_, svgRef) => {
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [ctx, setCtx] = useState<CanvasRenderingContext2D | null>(null);
   const [rect, setRect] = useState({ top: 0, bottom: 0, left: 0, right: 0 });
@@ -9,6 +10,7 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
 
   const canvasRef = useRef(null);
   const l = 7;
+  const s = (l * 2 + 1) * 8; // 8 is the size of the squares that represent the pixels in the eye-dropper
 
   useEffect(() => {
     if (
@@ -21,9 +23,7 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
         svgRef.current.getBoundingClientRect();
       setRect({ top, bottom, left, right });
 
-      const fetchContext = async (
-        svgRef: React.ForwardedRef<SVGSVGElement>
-      ) => {
+      const fetchContext = async (svgRef: React.ForwardedRef<HTMLElement>) => {
         try {
           const context = await getContext(svgRef?.current);
           setCtx(context);
@@ -41,12 +41,12 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
       const canvas = canvasRef.current;
       const ctx = canvas.getContext("2d");
       const gridSize = l * 2 + 1;
-      const pixelSize = Math.floor(canvas.width / gridSize); // Size of each grid cell
+      const pixelSize = Math.floor(canvas.width / gridSize); // Size of each grid cell, canvas.width / gridSize should be an integer.
 
       // Disable image smoothing to get a pixelated effect
       ctx.imageSmoothingEnabled = false;
-      ctx.webkitImageSmoothingEnabled = false;
-      ctx.mozImageSmoothingEnabled = false;
+      //   ctx.webkitImageSmoothingEnabled = false;
+      //   ctx.mozImageSmoothingEnabled = false;
 
       // Clear canvas before drawing
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -64,6 +64,43 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
           ctx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
         }
       }
+
+      // Draw grid lines
+      ctx.strokeStyle = "rgb(156 163 175)";
+      ctx.lineWidth = 1 / window.devicePixelRatio;
+
+      for (let i = 0; i <= gridSize; i++) {
+        // Horizontal lines
+        ctx.beginPath();
+        ctx.moveTo(0, i * pixelSize);
+        ctx.lineTo(canvas.width, i * pixelSize);
+        ctx.stroke();
+
+        // Vertical lines
+        ctx.beginPath();
+        ctx.moveTo(i * pixelSize, 0);
+        ctx.lineTo(i * pixelSize, canvas.height);
+        ctx.stroke();
+      }
+
+      // Draw white stroke around the center square
+      const centerIndex = Math.floor(gridSize / 2);
+      const centerX = centerIndex * pixelSize;
+      const centerY = centerIndex * pixelSize;
+
+      const dd = 2;
+      ctx.strokeStyle = "black";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(
+        centerX - dd,
+        centerY - dd,
+        pixelSize + 2 * dd,
+        pixelSize + 2 * dd
+      );
+
+      ctx.strokeStyle = "white";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(centerX, centerY, pixelSize, pixelSize);
     }
   }, [pixelData, l]);
 
@@ -90,14 +127,13 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
   }, [ctx, rect]);
 
   async function getContext(
-    node: SVGSVGElement
+    node: HTMLElement
   ): Promise<CanvasRenderingContext2D | null> {
     const width = node.clientWidth;
     const height = node.clientHeight;
 
     try {
-      const dataUrl = await domtoimage.toPng(node, { width, height });
-      console.log(dataUrl);
+      const dataUrl = await toPng(node, { width, height });
 
       // Return a promise that resolves when the image is loaded and drawn
       return new Promise((resolve, reject) => {
@@ -105,13 +141,19 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
         img.src = dataUrl;
 
         img.onload = () => {
+          const pixelRatio = window.devicePixelRatio;
           const canvas = document.createElement("canvas");
           canvas.width = img.width;
           canvas.height = img.height;
-          const ctx = canvas.getContext("2d");
+          //   canvas.style.width = img.width / pixelRatio + "px";
+          //   canvas.style.height = img.height / pixelRatio + "px";
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          ctx.scale(1 / pixelRatio, 1 / pixelRatio);
 
           if (ctx) {
             //ctx.imageSmoothingEnabled = false;
+            // ctx.webkitImageSmoothingEnabled = false;
+            // ctx.mozImageSmoothingEnabled = false;
             ctx.drawImage(img, 0, 0);
             resolve(ctx); // Resolve with the context
           } else {
@@ -141,8 +183,8 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
         position: "fixed",
         top: position.y - 50, // Offset to center the circle
         left: position.x - 50,
-        width: "100px",
-        height: "100px",
+        width: `${s}px`,
+        height: `${s}px`,
         backgroundColor: "transparent",
         borderRadius: "50%",
         display: "flex",
@@ -154,9 +196,16 @@ export const EyeDropper = forwardRef<SVGSVGElement>((_, svgRef) => {
     >
       <canvas
         ref={canvasRef}
-        width={l * 2 + 1}
-        height={l * 2 + 1}
-        style={{ width: "100%", height: "100%", borderRadius: "50%" }}
+        width={`${s * window.devicePixelRatio}px`}
+        height={`${s * window.devicePixelRatio}px`}
+        style={{
+          width: `${s}px`,
+          height: `${s}px`,
+          borderRadius: "50%",
+          imageRendering: "pixelated",
+          cursor: "none",
+        }}
+        className="border-2 border-gray-400"
       />
     </div>
   );

@@ -18,7 +18,7 @@ const viewBox = {
   height: HEIGHT,
 };
 
-export const Canvas = forwardRef<SVGSVGElement, Props>(
+export const Canvas = forwardRef<HTMLElement, Props>(
   ({ url, scale, translate, setTranslate, color, frameWidth }, svgRef) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -120,7 +120,7 @@ export const Canvas = forwardRef<SVGSVGElement, Props>(
         {containerSize && viewBox && imageSize && (
           <>
             <svg
-              ref={svgRef}
+              ref={svgRef as React.Ref<SVGSVGElement>}
               width={containerSize.width}
               height={containerSize.height}
               viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}

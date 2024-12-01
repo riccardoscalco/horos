@@ -1,9 +1,9 @@
 import { Button } from "./ui/button";
 import { DownloadIcon } from "@radix-ui/react-icons";
 import { forwardRef } from "react";
-import domtoimage from "dom-to-image-more";
+import { toPng } from "html-to-image";
 
-export const DownloadButton = forwardRef<SVGSVGElement>((_, svgRef) => {
+export const DownloadButton = forwardRef<HTMLElement>((_, svgRef) => {
   function downloadPng() {
     if (
       svgRef &&
@@ -11,14 +11,13 @@ export const DownloadButton = forwardRef<SVGSVGElement>((_, svgRef) => {
       "current" in svgRef &&
       svgRef.current
     ) {
-      const width = svgRef.current.clientWidth * 2;
-      const height = svgRef.current.clientHeight * 2;
+      const width = svgRef.current.clientWidth;
+      const height = svgRef.current.clientHeight;
       console.log(width, height);
-      domtoimage
-        .toPng(svgRef.current, {
-          width,
-          height,
-        })
+      toPng(svgRef.current, {
+        width,
+        height,
+      })
         .then(function (dataUrl: string) {
           var link = document.createElement("a");
           link.download = "out.png";
