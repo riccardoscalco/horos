@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Controls } from "./components/Controls";
 import { Canvas } from "./components/Canvas";
 import { FileUploader } from "./components/FileUploader";
-import { SliderDemo } from "./components/ui/slider";
+import { Sidebar } from "./components/Sidebar";
+import { DownloadButton } from "./components/DownloadButton";
+import { EyeDropper } from "./components/EyeDropper";
 
 function App() {
   const [url, setUrl] = useState<string | null>(null);
@@ -10,43 +12,33 @@ function App() {
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
   const [color, setColor] = useState<[number, number, number]>([0, 0, 0]);
   const [frameWidth, setFrameWidth] = useState(30);
+  const [isEyeDropperActive, activateEyeDropper] = useState(false);
+
+  const svgRef = useRef<SVGSVGElement>(null);
 
   return (
     <>
       <div className="flex items-center justify-center w-full h-full gap-5">
-        <section className="font-mono w-48 flex flex-col gap-3">
-          <section className="bg-gray-300 p-4 rounded-sm">
-            <SliderDemo
-              defaultValue={30}
-              min={10}
-              max={70}
-              step={5}
-              onValueChange={([value]) => {
-                setFrameWidth(value);
-              }}
-            ></SliderDemo>
-          </section>
-          <section className="bg-gray-300 flex items-center gap-3 p-4 rounded-sm">
-            <button
-              className="rounded-full bg-black w-5 h-5"
-              onClick={() => setColor([0, 0, 0])}
-            ></button>
-            <button
-              className="rounded-full bg-white w-5 h-5"
-              onClick={() => setColor([255, 255, 255])}
-            ></button>
-          </section>
-        </section>
+        <Sidebar
+          setColor={setColor}
+          setFrameWidth={setFrameWidth}
+          isEyeDropperActive={isEyeDropperActive}
+          activateEyeDropper={activateEyeDropper}
+        ></Sidebar>
         <section className="w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center border-dashed border border-slate-900">
           {url ? (
-            <Canvas
-              url={url}
-              scale={scale}
-              translate={translate}
-              setTranslate={setTranslate}
-              color={color}
-              frameWidth={frameWidth}
-            ></Canvas>
+            <div className="w-full h-full relative">
+              <Canvas
+                url={url}
+                scale={scale}
+                translate={translate}
+                setTranslate={setTranslate}
+                color={color}
+                frameWidth={frameWidth}
+                ref={svgRef}
+              ></Canvas>
+              <DownloadButton ref={svgRef}></DownloadButton>
+            </div>
           ) : (
             <FileUploader setUrl={setUrl}></FileUploader>
           )}
@@ -57,6 +49,7 @@ function App() {
           setScale={setScale}
           setTranslate={setTranslate}
         ></Controls>
+        {isEyeDropperActive && <EyeDropper ref={svgRef}></EyeDropper>}
       </div>
     </>
   );

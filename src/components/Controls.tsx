@@ -1,9 +1,5 @@
-import {
-  ZoomOutIcon,
-  ZoomInIcon,
-  ReloadIcon,
-  BorderSplitIcon,
-} from "@radix-ui/react-icons";
+import { MarginIcon } from "@radix-ui/react-icons";
+import { ZoomInIcon, ZoomOutIcon, Trash2Icon } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "./ui/button";
 
@@ -20,15 +16,6 @@ export function Controls({
 }) {
   return (
     <div className="flex flex-col gap-2">
-      <Button
-        size="icon"
-        variant="secondary"
-        className="rounded-full"
-        onClick={() => setUrl(null)}
-      >
-        <ReloadIcon />
-      </Button>
-      <Separator className="my-3" />
       <Button
         size="icon"
         variant="secondary"
@@ -52,7 +39,16 @@ export function Controls({
         className="rounded-full"
         onClick={() => setTranslate({ x: 0, y: 0 })}
       >
-        <BorderSplitIcon />
+        <MarginIcon strokeWidth={0.3} stroke={"black"} />
+      </Button>
+      <Separator className="my-3" />
+      <Button
+        size="icon"
+        variant="secondary"
+        className="rounded-full"
+        onClick={() => setUrl(null)}
+      >
+        <Trash2Icon />
       </Button>
     </div>
   );

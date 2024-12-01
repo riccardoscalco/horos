@@ -1,7 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from "react";
-import domtoimage from "dom-to-image-more";
-import { DownloadIcon } from "@radix-ui/react-icons";
-import { Button } from "./ui/button";
+import { useState, useEffect, useRef, useMemo, forwardRef } from "react";
 
 interface Props {
   url: string;
@@ -21,233 +18,203 @@ const viewBox = {
   height: HEIGHT,
 };
 
-export const Canvas = ({
-  url,
-  scale,
-  translate,
-  setTranslate,
-  color,
-  frameWidth,
-}: Props) => {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const svgRef = useRef<SVGSVGElement>(null);
+export const Canvas = forwardRef<SVGSVGElement, Props>(
+  ({ url, scale, translate, setTranslate, color, frameWidth }, svgRef) => {
+    const containerRef = useRef<HTMLDivElement>(null);
 
-  const [imageSize, setImageSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
-  const [containerSize, setContainerSize] = useState<{
-    width: number;
-    height: number;
-  } | null>(null);
-  const [isPanning, setIsPanning] = useState(false);
-  const [start, setStart] = useState({ x: 0, y: 0 });
+    const [imageSize, setImageSize] = useState<{
+      width: number;
+      height: number;
+    } | null>(null);
+    const [containerSize, setContainerSize] = useState<{
+      width: number;
+      height: number;
+    } | null>(null);
+    const [isPanning, setIsPanning] = useState(false);
+    const [start, setStart] = useState({ x: 0, y: 0 });
 
-  const startPanning = (x: number, y: number): void => {
-    setIsPanning(true);
-    setStart({ x: x - translate.x, y: y - translate.y });
-  };
-
-  const updatePanning = (x: number, y: number): void => {
-    if (!isPanning) return;
-    setTranslate({
-      x: x - start.x,
-      y: y - start.y,
-    });
-  };
-
-  const handleMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
-    e.preventDefault();
-    startPanning(e.clientX, e.clientY);
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
-    updatePanning(e.clientX, e.clientY);
-  };
-
-  const handleMouseUp = () => {
-    setIsPanning(false);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<SVGSVGElement>) => {
-    e.preventDefault(); // Prevent scrolling or pinch zoom.
-    const touch = e.touches[0]; // Use the first touch point.
-    startPanning(touch.clientX, touch.clientY);
-  };
-
-  const handleTouchMove = (e: React.TouchEvent<SVGSVGElement>) => {
-    e.preventDefault();
-    const touch = e.touches[0];
-    updatePanning(touch.clientX, touch.clientY);
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<SVGSVGElement>) => {
-    handleMouseUp();
-  };
-
-  const rescaledImageSize = useMemo(
-    () =>
-      imageSize
-        ? getRescaledImageSize(imageSize, viewBox, MARGIN)
-        : { width: 0, height: 0 },
-    [imageSize]
-  );
-
-  const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
-    const img = event.currentTarget;
-    setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
-  };
-
-  function downloadPng() {
-    if (svgRef.current) {
-      domtoimage
-        .toPng(svgRef.current, {
-          width: containerSize?.width ? containerSize.width * 4 : WIDTH,
-          height: containerSize?.height ? containerSize.height * 4 : HEIGHT,
-        })
-        .then(function (dataUrl: string) {
-          var link = document.createElement("a");
-          link.download = "out.png";
-          link.href = dataUrl;
-          link.click();
-        })
-        .catch(function (error: unknown) {
-          console.error("oops, something went wrong!", error);
-        });
-    }
-  }
-
-  useEffect(() => {
-    const updateContainerSize = () => {
-      if (containerRef.current) {
-        const { offsetWidth, offsetHeight } = containerRef.current;
-        setContainerSize({ width: offsetWidth, height: offsetHeight });
-      }
+    const startPanning = (x: number, y: number): void => {
+      setIsPanning(true);
+      setStart({ x: x - translate.x, y: y - translate.y });
     };
 
-    updateContainerSize();
+    const updatePanning = (x: number, y: number): void => {
+      if (!isPanning) return;
+      setTranslate({
+        x: x - start.x,
+        y: y - start.y,
+      });
+    };
 
-    // Update size on window resize
-    window.addEventListener("resize", updateContainerSize);
-    return () => window.removeEventListener("resize", updateContainerSize);
-  }, [containerRef]);
+    const handleMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
+      e.preventDefault();
+      startPanning(e.clientX, e.clientY);
+    };
 
-  return (
-    <div
-      ref={containerRef}
-      className="w-full h-full flex items-center justify-center relative"
-    >
-      {!imageSize && (
-        // Hidden image to calculate dimensions before rendering the SVG
-        <img
-          src={url}
-          alt="The Artwork"
-          onLoad={handleImageLoad}
-          className="hidden"
-        />
-      )}
-      {containerSize && viewBox && imageSize && (
-        <>
-          <svg
-            ref={svgRef}
-            width={containerSize.width}
-            height={containerSize.height}
-            viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
-            onMouseDown={handleMouseDown}
-            onMouseMove={handleMouseMove}
-            onMouseUp={handleMouseUp}
-            onMouseLeave={handleMouseUp}
-            onTouchStart={handleTouchStart}
-            onTouchMove={handleTouchMove}
-            onTouchEnd={handleTouchEnd}
-            onTouchCancel={handleTouchEnd}
-            style={{ borderWidth: 0 }}
-          >
-            <g
-              style={{
-                transformOrigin: `${viewBox.width / 2}px ${
-                  viewBox.height / 2
-                }px`,
-              }}
-              transform={`translate(${
-                (translate.x * viewBox.width) / containerSize.width
-              } ${
-                (translate.y * viewBox.height) / containerSize.height
-              }) scale(${scale})`}
+    const handleMouseMove = (e: React.MouseEvent<SVGSVGElement>) => {
+      updatePanning(e.clientX, e.clientY);
+    };
+
+    const handleMouseUp = () => {
+      setIsPanning(false);
+    };
+
+    const handleTouchStart = (e: React.TouchEvent<SVGSVGElement>) => {
+      e.preventDefault(); // Prevent scrolling or pinch zoom.
+      const touch = e.touches[0]; // Use the first touch point.
+      startPanning(touch.clientX, touch.clientY);
+    };
+
+    const handleTouchMove = (e: React.TouchEvent<SVGSVGElement>) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      updatePanning(touch.clientX, touch.clientY);
+    };
+
+    const handleTouchEnd = (e: React.TouchEvent<SVGSVGElement>) => {
+      handleMouseUp();
+    };
+
+    const rescaledImageSize = useMemo(
+      () =>
+        imageSize
+          ? getRescaledImageSize(imageSize, viewBox, MARGIN)
+          : { width: 0, height: 0 },
+      [imageSize]
+    );
+
+    const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
+      const img = event.currentTarget;
+      setImageSize({ width: img.naturalWidth, height: img.naturalHeight });
+    };
+
+    useEffect(() => {
+      const updateContainerSize = () => {
+        if (containerRef.current) {
+          const { offsetWidth, offsetHeight } = containerRef.current;
+          setContainerSize({ width: offsetWidth, height: offsetHeight });
+        }
+      };
+
+      updateContainerSize();
+
+      // Update size on window resize
+      window.addEventListener("resize", updateContainerSize);
+      return () => window.removeEventListener("resize", updateContainerSize);
+    }, [containerRef]);
+
+    return (
+      <div
+        ref={containerRef}
+        className="w-full h-full flex items-center justify-center relative"
+      >
+        {!imageSize && (
+          // Hidden image to calculate dimensions before rendering the SVG
+          <img
+            src={url}
+            alt="The Artwork"
+            onLoad={handleImageLoad}
+            className="hidden"
+          />
+        )}
+        {containerSize && viewBox && imageSize && (
+          <>
+            <svg
+              ref={svgRef}
+              width={containerSize.width}
+              height={containerSize.height}
+              viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              onTouchEnd={handleTouchEnd}
+              onTouchCancel={handleTouchEnd}
+              style={{ borderWidth: 0 }}
             >
               <g
+                style={{
+                  transformOrigin: `${viewBox.width / 2}px ${
+                    viewBox.height / 2
+                  }px`,
+                }}
                 transform={`translate(${
-                  viewBox.width / 2 - rescaledImageSize.width / 2
-                }, ${viewBox.height / 2 - rescaledImageSize.height / 2})`}
+                  (translate.x * viewBox.width) / containerSize.width
+                } ${
+                  (translate.y * viewBox.height) / containerSize.height
+                }) scale(${scale})`}
               >
-                <foreignObject
-                  width={rescaledImageSize.width}
-                  height={rescaledImageSize.height}
+                <g
+                  transform={`translate(${
+                    viewBox.width / 2 - rescaledImageSize.width / 2
+                  }, ${viewBox.height / 2 - rescaledImageSize.height / 2})`}
                 >
-                  <img
-                    src={url}
-                    alt="The Artwork"
+                  <foreignObject
+                    width={rescaledImageSize.width}
+                    height={rescaledImageSize.height}
+                  >
+                    <img
+                      src={url}
+                      alt="The Artwork"
+                      style={{
+                        display: "block",
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "contain",
+                        borderWidth: 0,
+                      }}
+                    />
+                  </foreignObject>
+                </g>
+                <g
+                  transform={`translate(${
+                    viewBox.width / 2 - rescaledImageSize.width / 2 - frameWidth
+                  }, ${
+                    viewBox.height / 2 -
+                    rescaledImageSize.height / 2 -
+                    frameWidth
+                  })`}
+                >
+                  <path
+                    d={getFramePath(rescaledImageSize, "left", frameWidth)}
+                    fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
                     style={{
-                      display: "block",
-                      width: "100%",
-                      height: "100%",
-                      objectFit: "contain",
-                      borderWidth: 0,
+                      filter: "drop-shadow(-30px 0px 15px rgba(0, 0, 0, 0.3))",
                     }}
-                  />
-                </foreignObject>
+                  ></path>
+                  <path
+                    d={getFramePath(rescaledImageSize, "left", frameWidth)}
+                    fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                    style={{
+                      filter: "drop-shadow(-14px 0px 7px rgba(0, 0, 0, 0.2))",
+                    }}
+                  ></path>
+                  <path
+                    d={getFramePath(rescaledImageSize, "right", frameWidth)}
+                    fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                    style={{
+                      filter: "drop-shadow(-10px 0px 5px rgba(0, 0, 0, 0.3))",
+                    }}
+                  ></path>
+                  <path
+                    d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
+                    fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                  ></path>
+                  <path
+                    d={getFramePath(rescaledImageSize, "top", frameWidth)}
+                    fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                  ></path>
+                </g>
               </g>
-              <g
-                transform={`translate(${
-                  viewBox.width / 2 - rescaledImageSize.width / 2 - frameWidth
-                }, ${
-                  viewBox.height / 2 - rescaledImageSize.height / 2 - frameWidth
-                })`}
-              >
-                <path
-                  d={getFramePath(rescaledImageSize, "left", frameWidth)}
-                  fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
-                  style={{
-                    filter: "drop-shadow(-30px 0px 15px rgba(0, 0, 0, 0.3))",
-                  }}
-                ></path>
-                <path
-                  d={getFramePath(rescaledImageSize, "left", frameWidth)}
-                  fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
-                  style={{
-                    filter: "drop-shadow(-14px 0px 7px rgba(0, 0, 0, 0.2))",
-                  }}
-                ></path>
-                <path
-                  d={getFramePath(rescaledImageSize, "right", frameWidth)}
-                  fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
-                  style={{
-                    filter: "drop-shadow(-10px 0px 5px rgba(0, 0, 0, 0.3))",
-                  }}
-                ></path>
-                <path
-                  d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
-                  fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
-                ></path>
-                <path
-                  d={getFramePath(rescaledImageSize, "top", frameWidth)}
-                  fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
-                ></path>
-              </g>
-            </g>
-          </svg>
-          <Button
-            size="icon"
-            className="absolute bottom-2 right-2 rounded-full"
-            onClick={() => downloadPng()}
-          >
-            <DownloadIcon></DownloadIcon>
-          </Button>
-        </>
-      )}
-    </div>
-  );
-};
+            </svg>
+          </>
+        )}
+      </div>
+    );
+  }
+);
 
 function getFramePath(
   rescaledImageSize: { width: number; height: number },
