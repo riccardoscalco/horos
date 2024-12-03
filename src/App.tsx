@@ -49,7 +49,9 @@ function App() {
           setScale={setScale}
           setTranslate={setTranslate}
         ></Controls>
-        {isEyeDropperActive && <EyeDropper ref={svgRef}></EyeDropper>}
+        {isEyeDropperActive && (
+          <EyeDropper setColor={setColor} ref={svgRef}></EyeDropper>
+        )}
       </div>
     </>
   );
