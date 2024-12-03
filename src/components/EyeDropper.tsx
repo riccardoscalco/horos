@@ -44,9 +44,8 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
     }, [svgRef]);
 
     useEffect(() => {
-      const current = canvasRef.current;
-      if (pixelData && current) {
-        const canvas = current;
+      const canvas = canvasRef.current;
+      if (pixelData && canvas) {
         const ctx = canvas.getContext("2d");
         const gridSize = l * 2 + 1;
         const pixelSize = Math.floor(canvas.width / gridSize); // Size of each grid cell, canvas.width / gridSize should be an integer.
@@ -154,48 +153,6 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
       }
 
       return null;
-    }
-
-    async function getContextOld(
-      node: HTMLElement
-    ): Promise<CanvasRenderingContext2D | null> {
-      const width = node.clientWidth;
-      const height = node.clientHeight;
-
-      try {
-        const dataUrl = await toPng(node, { width, height });
-
-        // Return a promise that resolves when the image is loaded and drawn
-        return new Promise((resolve, reject) => {
-          const img = new Image();
-          img.src = dataUrl;
-
-          img.onload = () => {
-            const pixelRatio = window.devicePixelRatio;
-            const canvas = document.createElement("canvas");
-            canvas.width = img.width;
-            canvas.height = img.height;
-            const ctx = canvas.getContext("2d", { willReadFrequently: true });
-
-            if (ctx) {
-              ctx.scale(1 / pixelRatio, 1 / pixelRatio);
-              ctx.drawImage(img, 0, 0);
-              resolve(ctx);
-            } else {
-              console.error("Failed to get canvas context");
-              resolve(null);
-            }
-          };
-
-          img.onerror = (error) => {
-            console.error("Image loading failed!", error);
-            reject(error); // Reject if image loading fails
-          };
-        });
-      } catch (error) {
-        console.error("Oops, something went wrong!", error);
-        return null;
-      }
     }
 
     function getColor(x: number, y: number, ctx: CanvasRenderingContext2D) {
