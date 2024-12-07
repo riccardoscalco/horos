@@ -11,7 +11,9 @@ function App() {
   const [backgroundUrl, setBackgroundUrl] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
-  const [color, setColor] = useState<[number, number, number]>([0, 0, 0]);
+  const [color, setColor] = useState<[number, number, number] | string>([
+    0, 0, 0,
+  ]);
   const [backgroundColor, setBackgroundColor] = useState<
     [number, number, number] | null
   >(null);

@@ -1,13 +1,15 @@
 import { Button } from "./ui/button";
 import { SliderDemo } from "./ui/slider";
-import { PipetteIcon, Dice5Icon, ImagePlusIcon } from "lucide-react";
+import { PipetteIcon, Dice5Icon } from "lucide-react";
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
 import { Separator } from "./ui/separator";
 import { HslColorPicker } from "./HslColorPicker";
 import { BackgroundUploader } from "./BackgroundUploader";
 
 interface Props {
-  setColor: React.Dispatch<React.SetStateAction<[number, number, number]>>;
+  setColor: React.Dispatch<
+    React.SetStateAction<string | [number, number, number]>
+  >;
   backgroundColor: [number, number, number] | null;
   setBackgroundColor: React.Dispatch<
     React.SetStateAction<[number, number, number] | null>
@@ -44,25 +46,48 @@ export function Sidebar({
           }}
         ></SliderDemo>
       </section>
-      <section className="bg-gray-300 flex items-center gap-3 p-4 rounded-sm justify-between">
+      <section className="bg-gray-300 flex flex-col gap-3 p-4 rounded-sm">
+        <div className="flex items-center gap-3 justify-between">
+          <div className="flex items-center gap-2">
+            <button
+              className="rounded-full bg-black w-5 h-5"
+              onClick={() => setColor([0, 0, 0])}
+            ></button>
+            <button
+              className="rounded-full bg-white w-5 h-5"
+              onClick={() => setColor([255, 255, 255])}
+            ></button>
+          </div>
+          <Button
+            size="icon"
+            variant="secondary"
+            className="rounded-full"
+            onClick={() => activateEyeDropper(!isEyeDropperActive)}
+          >
+            <PipetteIcon />
+          </Button>
+        </div>
+        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
         <div className="flex items-center gap-2">
           <button
-            className="rounded-full bg-black w-5 h-5"
-            onClick={() => setColor([0, 0, 0])}
+            className="rounded-full w-8 h-8 bg-cover bg-center"
+            style={{
+              backgroundImage: "url('./src/assets/test-oak-small.png')",
+            }}
+            onClick={() => {
+              setColor("test-oak");
+            }}
           ></button>
           <button
-            className="rounded-full bg-white w-5 h-5"
-            onClick={() => setColor([255, 255, 255])}
+            className="rounded-full w-8 h-8 bg-cover bg-center"
+            style={{
+              backgroundImage: "url('./src/assets/test-oak-small.png')",
+            }}
+            onClick={() => {
+              setColor("test-oak");
+            }}
           ></button>
         </div>
-        <Button
-          size="icon"
-          variant="secondary"
-          className="rounded-full"
-          onClick={() => activateEyeDropper(!isEyeDropperActive)}
-        >
-          <PipetteIcon />
-        </Button>
       </section>
       <section className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm">
         <div className="flex items-center gap-3 justify-between">
@@ -111,7 +136,7 @@ export function Sidebar({
           }}
         ></HslColorPicker>
         <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
-        <div className="mt-2 w-full h-20 bg-gray-200 rounded flex items-center justify-center bg-opacity-50">
+        <div className="mt-2 w-full h-20 bg-gray-400 rounded flex items-center justify-center">
           <BackgroundUploader setUrl={setBackgroundUrl}></BackgroundUploader>
         </div>
       </section>
