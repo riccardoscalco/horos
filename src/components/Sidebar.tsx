@@ -1,9 +1,10 @@
 import { Button } from "./ui/button";
 import { SliderDemo } from "./ui/slider";
-import { PipetteIcon, Dice5Icon } from "lucide-react";
+import { PipetteIcon, Dice5Icon, ImagePlusIcon } from "lucide-react";
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
 import { Separator } from "./ui/separator";
 import { HslColorPicker } from "./HslColorPicker";
+import { BackgroundUploader } from "./BackgroundUploader";
 
 interface Props {
   setColor: React.Dispatch<React.SetStateAction<[number, number, number]>>;
@@ -16,6 +17,7 @@ interface Props {
   setFrameWidth: React.Dispatch<React.SetStateAction<number>>;
   activateEyeDropper: React.Dispatch<React.SetStateAction<boolean>>;
   isEyeDropperActive: boolean;
+  setBackgroundUrl: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
 export function Sidebar({
@@ -27,6 +29,7 @@ export function Sidebar({
   setFrameWidth,
   activateEyeDropper,
   isEyeDropperActive,
+  setBackgroundUrl,
 }: Props) {
   return (
     <section className="font-mono w-48 flex flex-col gap-3">
@@ -66,17 +69,26 @@ export function Sidebar({
           <div className="flex items-center gap-2">
             <button
               className="rounded w-5 h-5 overflow-clip"
-              onClick={() => setBackgroundColor(null)}
+              onClick={() => {
+                setBackgroundColor(null);
+                setBackgroundUrl(null);
+              }}
             >
               <TransparencyGridIcon className="w-full h-full"></TransparencyGridIcon>
             </button>
             <button
               className="rounded bg-neutral-50 w-5 h-5"
-              onClick={() => setBackgroundColor([240, 0, 98])}
+              onClick={() => {
+                setBackgroundColor([240, 0, 98]);
+                setBackgroundUrl(null);
+              }}
             ></button>
             <button
               className="rounded bg-neutral-500 w-5 h-5"
-              onClick={() => setBackgroundColor([240, 0, 45])}
+              onClick={() => {
+                setBackgroundColor([240, 0, 45]);
+                setBackgroundUrl(null);
+              }}
             ></button>
           </div>
           <Button
@@ -88,13 +100,20 @@ export function Sidebar({
             <Dice5Icon />
           </Button>
         </div>
-        <Separator className="h-[1px] bg-gray-400"></Separator>
+        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
         <HslColorPicker
           hue={backgroundColor?.[0] ?? 0}
           saturation={backgroundColor?.[1] ?? 50}
           lightness={backgroundColor?.[2] ?? 50}
-          onColorChange={setBackgroundColor}
+          onColorChange={([h, s, l]) => {
+            setBackgroundColor([h, s, l]);
+            setBackgroundUrl(null);
+          }}
         ></HslColorPicker>
+        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
+        <div className="mt-2 w-full h-20 bg-gray-200 rounded flex items-center justify-center bg-opacity-50">
+          <BackgroundUploader setUrl={setBackgroundUrl}></BackgroundUploader>
+        </div>
       </section>
     </section>
   );

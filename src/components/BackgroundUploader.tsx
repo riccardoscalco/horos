@@ -1,0 +1,71 @@
+import { DragEvent, ChangeEvent, useState } from "react";
+import { ImagePlusIcon } from "lucide-react";
+
+interface Props {
+  setUrl: React.Dispatch<React.SetStateAction<string | null>>;
+}
+
+export const BackgroundUploader = ({ setUrl }: Props) => {
+  const [dragActive, setDragActive] = useState(false);
+
+  const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file !== undefined) {
+      setUrl(URL.createObjectURL(file));
+    }
+  };
+
+  const handleDragOver = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setDragActive(true);
+  };
+
+  const handleDragLeave = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setDragActive(false);
+  };
+
+  const handleDrop = (event: DragEvent<HTMLDivElement>) => {
+    event.preventDefault();
+    event.stopPropagation();
+    setDragActive(false);
+    const file = event.dataTransfer.files[0];
+    if (file) {
+      setUrl(URL.createObjectURL(file));
+    }
+  };
+
+  return (
+    <div
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+      className={`w-full h-full flex flex-col items-center justify-center bg-opacity-30 ${
+        dragActive ? "bg-blue-100" : "bg-white"
+      }`}
+    >
+      <input
+        type="file"
+        onChange={handleFileChange}
+        className="hidden"
+        id="backgroundInput"
+        accept="image/*" // Ensure only images can be selected
+      />
+      <label
+        tabIndex={0}
+        htmlFor="backgroundInput"
+        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            document.getElementById("fileInput")?.click();
+          }
+        }}
+      >
+        <ImagePlusIcon className="text-gray-700"></ImagePlusIcon>
+      </label>
+    </div>
+  );
+};

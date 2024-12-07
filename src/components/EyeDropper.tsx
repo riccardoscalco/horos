@@ -210,7 +210,6 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
             //cursor: "none",
           }}
           className="border-2 border-gray-400"
-          onMouseLeave={(e) => console.log("leave")}
         />
       </div>
     );

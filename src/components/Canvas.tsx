@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useMemo, forwardRef } from "react";
 
 interface Props {
   url: string;
+  backgroundUrl: string | null;
   scale: number;
   translate: { x: number; y: number };
   setTranslate: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>;
@@ -24,6 +25,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
   (
     {
       url,
+      backgroundUrl,
       scale,
       translate,
       setTranslate,
@@ -257,6 +259,16 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                   filter="url(#noise)"
                   className="mix-blend-multiply"
                 ></rect>
+              )}
+              {backgroundUrl && (
+                <image
+                  href={backgroundUrl}
+                  x="0"
+                  y="0"
+                  width={viewBox.width}
+                  height={viewBox.height}
+                  preserveAspectRatio="xMidYMid slice"
+                />
               )}
               <g
                 style={{

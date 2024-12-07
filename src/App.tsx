@@ -8,6 +8,7 @@ import { EyeDropper } from "./components/EyeDropper";
 
 function App() {
   const [url, setUrl] = useState<string | null>(null);
+  const [backgroundUrl, setBackgroundUrl] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
   const [color, setColor] = useState<[number, number, number]>([0, 0, 0]);
@@ -25,6 +26,7 @@ function App() {
       <div className="flex items-center justify-center w-full h-full gap-5">
         <Sidebar
           setColor={setColor}
+          setBackgroundUrl={setBackgroundUrl}
           backgroundColor={backgroundColor}
           setBackgroundColor={setBackgroundColor}
           backgroundNoise={backgroundNoise}
@@ -35,9 +37,13 @@ function App() {
         ></Sidebar>
         <section className="w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center border-dashed border border-slate-900">
           {url ? (
-            <div className="w-full h-full relative">
+            <div
+              className="w-full h-full relative"
+              style={{ backgroundImage: "url()" }}
+            >
               <Canvas
                 url={url}
+                backgroundUrl={backgroundUrl}
                 scale={scale}
                 translate={translate}
                 setTranslate={setTranslate}
