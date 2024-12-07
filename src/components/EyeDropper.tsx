@@ -1,5 +1,5 @@
 import { useState, useEffect, forwardRef, useRef } from "react";
-import { toPng, toCanvas } from "html-to-image";
+import { toCanvas } from "html-to-image";
 
 interface Props {
   setColor: React.Dispatch<React.SetStateAction<[number, number, number]>>;
@@ -119,15 +119,31 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
         y: top + (bottom - top) / 2,
       });
       const handleMouseMove = (e: MouseEvent) => {
-        const x = e.clientX;
-        const y = e.clientY;
+        const x0 = e.clientX;
+        const y0 = e.clientY;
 
-        if (x >= left && x <= right && y >= top && y <= bottom) {
-          if (ctx) {
-            getColor(x - left, y - top, ctx);
-          }
-          setPosition({ x, y });
+        if (
+          x0 >= left + s / 2 &&
+          x0 <= right - s / 2 &&
+          y0 >= top + s / 2 &&
+          y0 <= bottom - s / 2
+        ) {
+          document.documentElement.style.cursor = "none";
+        } else {
+          document.documentElement.style.cursor = "auto";
         }
+
+        const x = Math.max(left + s / 2, Math.min(x0, right - s / 2));
+        const y = Math.max(top + s / 2, Math.min(y0, bottom - s / 2));
+
+        if (ctx) {
+          getColor(x - left, y - top, ctx);
+        }
+
+        setPosition({
+          x,
+          y,
+        });
       };
 
       window.addEventListener("mousemove", handleMouseMove);
@@ -191,9 +207,10 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
             height: `${s}px`,
             borderRadius: "50%",
             imageRendering: "pixelated",
-            cursor: "none",
+            //cursor: "none",
           }}
           className="border-2 border-gray-400"
+          onMouseLeave={(e) => console.log("leave")}
         />
       </div>
     );

@@ -11,6 +11,10 @@ function App() {
   const [scale, setScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
   const [color, setColor] = useState<[number, number, number]>([0, 0, 0]);
+  const [backgroundColor, setBackgroundColor] = useState<
+    [number, number, number] | null
+  >(null);
+  const [backgroundNoise, setBackgroundNoise] = useState(false);
   const [frameWidth, setFrameWidth] = useState(30);
   const [isEyeDropperActive, activateEyeDropper] = useState(false);
 
@@ -21,6 +25,10 @@ function App() {
       <div className="flex items-center justify-center w-full h-full gap-5">
         <Sidebar
           setColor={setColor}
+          backgroundColor={backgroundColor}
+          setBackgroundColor={setBackgroundColor}
+          backgroundNoise={backgroundNoise}
+          setBackgroundNoise={setBackgroundNoise}
           setFrameWidth={setFrameWidth}
           isEyeDropperActive={isEyeDropperActive}
           activateEyeDropper={activateEyeDropper}
@@ -34,6 +42,8 @@ function App() {
                 translate={translate}
                 setTranslate={setTranslate}
                 color={color}
+                backgroundColor={backgroundColor}
+                backgroundNoise={backgroundNoise}
                 frameWidth={frameWidth}
                 ref={svgRef}
               ></Canvas>

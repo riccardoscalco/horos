@@ -6,6 +6,8 @@ interface Props {
   translate: { x: number; y: number };
   setTranslate: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>;
   color: [number, number, number];
+  backgroundColor: [number, number, number] | null;
+  backgroundNoise: boolean;
   frameWidth: number;
 }
 
@@ -19,7 +21,19 @@ const viewBox = {
 };
 
 export const Canvas = forwardRef<HTMLElement, Props>(
-  ({ url, scale, translate, setTranslate, color, frameWidth }, svgRef) => {
+  (
+    {
+      url,
+      scale,
+      translate,
+      setTranslate,
+      color,
+      frameWidth,
+      backgroundColor,
+      backgroundNoise,
+    },
+    svgRef
+  ) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
     const [imageSize, setImageSize] = useState<{
@@ -134,6 +148,116 @@ export const Canvas = forwardRef<HTMLElement, Props>(
               onTouchCancel={handleTouchEnd}
               style={{ borderWidth: 0 }}
             >
+              <defs>
+                <filter
+                  id="noise"
+                  x="0%"
+                  y="0%"
+                  width="100%"
+                  height="100%"
+                  filterUnits="objectBoundingBox"
+                  primitiveUnits="userSpaceOnUse"
+                  colorInterpolationFilters="linearRGB"
+                >
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="1"
+                    numOctaves="4"
+                    seed="15"
+                    stitchTiles="stitch"
+                    x="0%"
+                    y="0%"
+                    width="100%"
+                    height="100%"
+                    result="turbulence"
+                  ></feTurbulence>
+                  <feSpecularLighting
+                    surfaceScale="10"
+                    specularConstant="1"
+                    specularExponent="5"
+                    lightingColor="hsl(0, 100%, 95%)"
+                    x="0%"
+                    y="0%"
+                    width="100%"
+                    height="100%"
+                    in="turbulence"
+                    result="specularLighting"
+                  >
+                    <feDistantLight
+                      azimuth="3"
+                      elevation="100"
+                    ></feDistantLight>
+                  </feSpecularLighting>
+                  <feColorMatrix
+                    type="saturate"
+                    values="0"
+                    x="0%"
+                    y="0%"
+                    width="100%"
+                    height="100%"
+                    in="specularLighting"
+                    result="colormatrix"
+                  ></feColorMatrix>
+                </filter>
+                <pattern
+                  id="wallTexture"
+                  patternUnits="userSpaceOnUse"
+                  width="200"
+                  height="200"
+                >
+                  <image
+                    href="./src/assets/wall.png"
+                    x="0"
+                    y="0"
+                    width="200"
+                    height="200"
+                  />
+                </pattern>
+                <pattern
+                  id="woodTexture"
+                  patternUnits="userSpaceOnUse"
+                  width="668"
+                  height="1002"
+                >
+                  <image
+                    href="./src/assets/wood.jpg"
+                    x="0"
+                    y="0"
+                    width="668"
+                    height="1002"
+                  />
+                </pattern>
+                <pattern
+                  id="woodTextureH"
+                  patternUnits="userSpaceOnUse"
+                  width="668"
+                  height="1002"
+                  patternTransform="rotate(90)"
+                >
+                  <image
+                    href="./src/assets/wood.jpg"
+                    x="0"
+                    y="0"
+                    width="668"
+                    height="1002"
+                  />
+                </pattern>
+              </defs>
+              {backgroundColor && (
+                <rect
+                  width={viewBox.width}
+                  height={viewBox.height}
+                  fill={`hsl(${backgroundColor[0]}, ${backgroundColor[1]}%,${backgroundColor[2]}%)`}
+                ></rect>
+              )}
+              {backgroundNoise && (
+                <rect
+                  width={viewBox.width}
+                  height={viewBox.height}
+                  filter="url(#noise)"
+                  className="mix-blend-multiply"
+                ></rect>
+              )}
               <g
                 style={{
                   transformOrigin: `${viewBox.width / 2}px ${
@@ -187,6 +311,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                   <path
                     d={getFramePath(rescaledImageSize, "left", frameWidth)}
                     fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                    //fill="url(#woodTexture)"
                     style={{
                       filter: "drop-shadow(-14px 0px 7px rgba(0, 0, 0, 0.2))",
                     }}
@@ -194,17 +319,20 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                   <path
                     d={getFramePath(rescaledImageSize, "right", frameWidth)}
                     fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                    //fill="url(#woodTexture)"
                     style={{
                       filter: "drop-shadow(-10px 0px 5px rgba(0, 0, 0, 0.3))",
                     }}
                   ></path>
                   <path
                     d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
+                    //fill="url(#woodTextureH)"
                     fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
                   ></path>
                   <path
                     d={getFramePath(rescaledImageSize, "top", frameWidth)}
                     fill={`rgb(${color[0]}, ${color[1]}, ${color[2]})`}
+                    //fill="url(#woodTextureH)"
                   ></path>
                 </g>
               </g>
@@ -251,4 +379,26 @@ function getRescaledImageSize(
   return ratio >= 1
     ? { width: maxWidth, height: maxWidth / ratio }
     : { width: maxHeight * ratio, height: maxHeight };
+}
+
+{
+  /* <svg
+  xmlns="http://www.w3.org/2000/svg"
+  version="1.1"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:svgjs="http://svgjs.dev/svgjs"
+  viewBox="0 0 700 700"
+  width="700"
+  height="700"
+  opacity="0.37"
+>
+  <defs></defs>
+  <rect width="700" height="700" fill="#faf9f9ff"></rect>
+  <rect
+    width="700"
+    height="700"
+    fill="#9013fe"
+    filter="url(#nnnoise-filter)"
+  ></rect>
+</svg>; */
 }

@@ -1,9 +1,18 @@
 import { Button } from "./ui/button";
 import { SliderDemo } from "./ui/slider";
-import { PipetteIcon } from "lucide-react";
+import { PipetteIcon, Dice5Icon } from "lucide-react";
+import { TransparencyGridIcon } from "@radix-ui/react-icons";
+import { Separator } from "./ui/separator";
+import { HslColorPicker } from "./HslColorPicker";
 
 interface Props {
   setColor: React.Dispatch<React.SetStateAction<[number, number, number]>>;
+  backgroundColor: [number, number, number] | null;
+  setBackgroundColor: React.Dispatch<
+    React.SetStateAction<[number, number, number] | null>
+  >;
+  backgroundNoise: boolean;
+  setBackgroundNoise: React.Dispatch<React.SetStateAction<boolean>>;
   setFrameWidth: React.Dispatch<React.SetStateAction<number>>;
   activateEyeDropper: React.Dispatch<React.SetStateAction<boolean>>;
   isEyeDropperActive: boolean;
@@ -11,6 +20,10 @@ interface Props {
 
 export function Sidebar({
   setColor,
+  backgroundColor,
+  setBackgroundColor,
+  setBackgroundNoise,
+  backgroundNoise,
   setFrameWidth,
   activateEyeDropper,
   isEyeDropperActive,
@@ -47,6 +60,41 @@ export function Sidebar({
         >
           <PipetteIcon />
         </Button>
+      </section>
+      <section className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm">
+        <div className="flex items-center gap-3 justify-between">
+          <div className="flex items-center gap-2">
+            <button
+              className="rounded w-5 h-5 overflow-clip"
+              onClick={() => setBackgroundColor(null)}
+            >
+              <TransparencyGridIcon className="w-full h-full"></TransparencyGridIcon>
+            </button>
+            <button
+              className="rounded bg-neutral-50 w-5 h-5"
+              onClick={() => setBackgroundColor([240, 0, 98])}
+            ></button>
+            <button
+              className="rounded bg-neutral-500 w-5 h-5"
+              onClick={() => setBackgroundColor([240, 0, 45])}
+            ></button>
+          </div>
+          <Button
+            size="icon"
+            variant="secondary"
+            className="rounded-full"
+            onClick={() => setBackgroundNoise(!backgroundNoise)}
+          >
+            <Dice5Icon />
+          </Button>
+        </div>
+        <Separator className="h-[1px] bg-gray-400"></Separator>
+        <HslColorPicker
+          hue={backgroundColor?.[0] ?? 0}
+          saturation={backgroundColor?.[1] ?? 50}
+          lightness={backgroundColor?.[2] ?? 50}
+          onColorChange={setBackgroundColor}
+        ></HslColorPicker>
       </section>
     </section>
   );
