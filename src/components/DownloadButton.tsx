@@ -11,9 +11,8 @@ export const DownloadButton = forwardRef<HTMLElement>((_, svgRef) => {
       "current" in svgRef &&
       svgRef.current
     ) {
-      const width = svgRef.current.clientWidth;
-      const height = svgRef.current.clientHeight;
-      console.log(width, height);
+      const width = svgRef.current.clientWidth * window.devicePixelRatio;
+      const height = svgRef.current.clientHeight * window.devicePixelRatio;
       toPng(svgRef.current, {
         width,
         height,
