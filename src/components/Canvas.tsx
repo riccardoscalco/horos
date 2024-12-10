@@ -6,7 +6,7 @@ interface Props {
   scale: number;
   translate: { x: number; y: number };
   setTranslate: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>;
-  color: [number, number, number];
+  color: [number, number, number] | string;
   backgroundColor: [number, number, number] | null;
   backgroundNoise: boolean;
   frameWidth: number;
@@ -204,32 +204,61 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                 {typeof color === "string" && (
                   <>
                     <pattern
-                      id="woodTexture"
+                      id="woodTextureLeft"
                       patternUnits="userSpaceOnUse"
-                      width="668"
-                      height="1002"
+                      width="1200"
+                      height="1200"
                     >
                       <image
-                        href={`./src/assets/${color}.jpg`}
+                        href={`./src/assets/textures/${color}.jpg`}
                         x="0"
                         y="0"
-                        width="902"
-                        height="1279"
+                        width="1200"
+                        height="1200"
                       />
                     </pattern>
                     <pattern
-                      id="woodTextureH"
+                      id="woodTextureRight"
                       patternUnits="userSpaceOnUse"
-                      width="668"
-                      height="1002"
+                      width="1200"
+                      height="1200"
+                      patternTransform="rotate(180)"
+                    >
+                      <image
+                        href={`./src/assets/textures/${color}.jpg`}
+                        x="0"
+                        y="0"
+                        width="1200"
+                        height="1200"
+                      />
+                    </pattern>
+                    <pattern
+                      id="woodTextureTop"
+                      patternUnits="userSpaceOnUse"
+                      width="1200"
+                      height="1200"
+                      patternTransform="rotate(270)"
+                    >
+                      <image
+                        href={`./src/assets/textures/${color}.jpg`}
+                        x="0"
+                        y="0"
+                        width="1200"
+                        height="1200"
+                      />
+                    </pattern>
+                    <pattern
+                      id="woodTextureBottom"
+                      patternUnits="userSpaceOnUse"
+                      width="1200"
+                      height="1200"
                       patternTransform="rotate(90)"
                     >
                       <image
-                        href={`./src/assets/${color}.jpg`}
+                        href={`./src/assets/textures/${color}.jpg`}
                         x="0"
-                        y="0"
-                        width="902"
-                        height="1279"
+                        width="1200"
+                        height="1200"
                       />
                     </pattern>
                   </>
@@ -307,7 +336,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "top", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTextureH)"
+                        ? "url(#woodTextureTop)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                     style={{
@@ -318,7 +347,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTextureH)"
+                        ? "url(#woodTextureBottom)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                     style={{
@@ -329,7 +358,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "left", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTexture)"
+                        ? "url(#woodTextureLeft)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                     style={{
@@ -341,7 +370,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "left", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTexture)"
+                        ? "url(#woodTextureLeft)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                     style={{
@@ -352,7 +381,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "left", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTexture)"
+                        ? "url(#woodTextureLeft)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                     style={{
@@ -364,19 +393,18 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "right", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTexture)"
+                        ? "url(#woodTextureRight)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                     style={{
                       filter: "drop-shadow(-5px 0px 5px rgba(0, 0, 0, 0.3))",
                     }}
                   ></path>
-
                   <path
                     d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTextureH)"
+                        ? "url(#woodTextureBottom)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                   ></path>
@@ -384,7 +412,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     d={getFramePath(rescaledImageSize, "top", frameWidth)}
                     fill={
                       typeof color === "string"
-                        ? "url(#woodTextureH)"
+                        ? "url(#woodTextureTop)"
                         : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
                     }
                   ></path>

@@ -68,7 +68,14 @@ function App() {
           setTranslate={setTranslate}
         ></Controls>
         {isEyeDropperActive && (
-          <EyeDropper setColor={setColor} ref={svgRef}></EyeDropper>
+          <EyeDropper
+            setColor={
+              setColor as React.Dispatch<
+                React.SetStateAction<[number, number, number]>
+              >
+            }
+            ref={svgRef}
+          ></EyeDropper>
         )}
       </div>
     </>

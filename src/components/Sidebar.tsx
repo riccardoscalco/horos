@@ -72,19 +72,37 @@ export function Sidebar({
           <button
             className="rounded-full w-8 h-8 bg-cover bg-center"
             style={{
-              backgroundImage: "url('./src/assets/test-oak-small.png')",
+              backgroundImage: "url('./src/assets/textures/wood4-small.png')",
             }}
             onClick={() => {
-              setColor("test-oak");
+              setColor("wood4");
+            }}
+          ></button>
+          {/* <button
+            className="rounded-full w-8 h-8 bg-cover bg-center"
+            style={{
+              backgroundImage: "url('./src/assets/textures/wood7-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood7");
+            }}
+          ></button> */}
+          <button
+            className="rounded-full w-8 h-8 bg-cover bg-center"
+            style={{
+              backgroundImage: "url('./src/assets/textures/wood5-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood5");
             }}
           ></button>
           <button
             className="rounded-full w-8 h-8 bg-cover bg-center"
             style={{
-              backgroundImage: "url('./src/assets/test-oak-small.png')",
+              backgroundImage: "url('./src/assets/textures/wood6-small.png')",
             }}
             onClick={() => {
-              setColor("test-oak");
+              setColor("wood6");
             }}
           ></button>
         </div>
