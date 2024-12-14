@@ -22,6 +22,9 @@ interface Props {
   setBackgroundUrl: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
+const textureButtonClass =
+  "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200";
+
 export function Sidebar({
   setColor,
   backgroundColor,
@@ -68,41 +71,104 @@ export function Sidebar({
           </Button>
         </div>
         <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
-            className="rounded-full w-8 h-8 bg-cover bg-center"
+            className={textureButtonClass}
             style={{
-              backgroundImage: "url('./src/assets/textures/wood4-small.png')",
+              backgroundImage: "url('/assets/textures/wood4-small.png')",
             }}
             onClick={() => {
               setColor("wood4");
             }}
           ></button>
-          {/* <button
-            className="rounded-full w-8 h-8 bg-cover bg-center"
-            style={{
-              backgroundImage: "url('./src/assets/textures/wood7-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood7");
-            }}
-          ></button> */}
           <button
-            className="rounded-full w-8 h-8 bg-cover bg-center"
+            className={textureButtonClass}
             style={{
-              backgroundImage: "url('./src/assets/textures/wood5-small.png')",
+              backgroundImage: "url('/assets/textures/wood8-small.png')",
             }}
             onClick={() => {
-              setColor("wood5");
+              setColor("wood8");
             }}
           ></button>
           <button
-            className="rounded-full w-8 h-8 bg-cover bg-center"
+            className={textureButtonClass}
             style={{
-              backgroundImage: "url('./src/assets/textures/wood6-small.png')",
+              backgroundImage: "url('/assets/textures/wood12-small.png')",
             }}
             onClick={() => {
-              setColor("wood6");
+              setColor("wood12");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood241-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood241");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood251-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood251");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood261-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood261");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood271-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood271");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood281-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood281");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood291-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood291");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood301-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood301");
+            }}
+          ></button>
+          <button
+            className={textureButtonClass}
+            style={{
+              backgroundImage: "url('/assets/textures/wood311-small.png')",
+            }}
+            onClick={() => {
+              setColor("wood311");
             }}
           ></button>
         </div>

@@ -151,7 +151,7 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
       return () => {
         window.removeEventListener("mousemove", handleMouseMove);
       };
-    }, [ctx, rect]);
+    }, [ctx, rect, s]);
 
     async function getContext(
       node: HTMLElement
@@ -193,7 +193,7 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
           if (pixelData) {
             const index =
               pixelData?.length / 4 - (pixelData?.length / 4 + 1) / 2;
-            const [r, g, b, a] = pixelData.slice(index * 4, index * 4 + 4);
+            const [r, g, b] = pixelData.slice(index * 4, index * 4 + 4);
             setColor([r, g, b]);
           }
         }}

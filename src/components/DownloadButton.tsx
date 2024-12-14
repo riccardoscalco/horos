@@ -18,7 +18,7 @@ export const DownloadButton = forwardRef<HTMLElement>((_, svgRef) => {
         height,
       })
         .then(function (dataUrl: string) {
-          var link = document.createElement("a");
+          const link = document.createElement("a");
           link.download = "out.png";
           link.href = dataUrl;
           link.click();

@@ -87,7 +87,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
       updatePanning(touch.clientX, touch.clientY);
     };
 
-    const handleTouchEnd = (e: React.TouchEvent<SVGSVGElement>) => {
+    const handleTouchEnd = () => {
       handleMouseUp();
     };
 
@@ -206,59 +206,61 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     <pattern
                       id="woodTextureLeft"
                       patternUnits="userSpaceOnUse"
-                      width="1200"
-                      height="1200"
+                      width={WIDTH}
+                      height={HEIGHT}
                     >
                       <image
-                        href={`./src/assets/textures/${color}.jpg`}
+                        href={`/assets/textures/${color}.jpg`}
                         x="0"
                         y="0"
-                        width="1200"
-                        height="1200"
+                        width={WIDTH}
+                        height={HEIGHT}
                       />
                     </pattern>
                     <pattern
                       id="woodTextureRight"
                       patternUnits="userSpaceOnUse"
-                      width="1200"
-                      height="1200"
+                      width={WIDTH}
+                      height={HEIGHT}
                       patternTransform="rotate(180)"
                     >
                       <image
-                        href={`./src/assets/textures/${color}.jpg`}
+                        href={`/assets/textures/${color}.jpg`}
                         x="0"
                         y="0"
-                        width="1200"
-                        height="1200"
+                        width={WIDTH}
+                        height={HEIGHT}
                       />
                     </pattern>
                     <pattern
                       id="woodTextureTop"
                       patternUnits="userSpaceOnUse"
-                      width="1200"
-                      height="1200"
+                      width={WIDTH}
+                      height={HEIGHT}
                       patternTransform="rotate(270)"
                     >
                       <image
-                        href={`./src/assets/textures/${color}.jpg`}
+                        href={`/assets/textures/${color}.jpg`}
                         x="0"
                         y="0"
-                        width="1200"
-                        height="1200"
+                        width={WIDTH}
+                        height={HEIGHT}
                       />
                     </pattern>
                     <pattern
                       id="woodTextureBottom"
                       patternUnits="userSpaceOnUse"
-                      width="1200"
-                      height="1200"
+                      width={WIDTH}
+                      height={HEIGHT}
                       patternTransform="rotate(90)"
                     >
                       <image
-                        href={`./src/assets/textures/${color}.jpg`}
-                        x="0"
-                        width="1200"
-                        height="1200"
+                        href={`/assets/textures/${color}.jpg`}
+                        //x="0"
+                        x={rescaledImageSize.height + frameWidth}
+                        y="0"
+                        width={WIDTH}
+                        height={HEIGHT}
                       />
                     </pattern>
                   </>
