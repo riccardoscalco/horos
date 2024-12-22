@@ -1,5 +1,5 @@
-import { useMemo } from "react";
 import * as Slider from "@radix-ui/react-slider";
+import { useMemo } from "react";
 
 type Prop = {
   hue: number;
@@ -17,11 +17,11 @@ export const HslColorPicker = ({
   // Memoized gradients to update when hue changes
   const saturationGradient = useMemo(
     () => `linear-gradient(to right, ${saturationSeries(hue, 10)})`,
-    [hue]
+    [hue],
   );
   const lightnessGradient = useMemo(
     () => `linear-gradient(to right, ${lightnessSeries(hue, 10)})`,
-    [hue]
+    [hue],
   );
 
   const thumbStyle =

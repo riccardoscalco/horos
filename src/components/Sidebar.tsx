@@ -1,10 +1,10 @@
-import { Button } from "./ui/button";
-import { SliderDemo } from "./ui/slider";
-import { PipetteIcon, Dice5Icon } from "lucide-react";
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
-import { Separator } from "./ui/separator";
-import { HslColorPicker } from "./HslColorPicker";
+import { Dice5Icon, PipetteIcon } from "lucide-react";
 import { BackgroundUploader } from "./BackgroundUploader";
+import { HslColorPicker } from "./HslColorPicker";
+import { Button } from "./ui/button";
+import { Separator } from "./ui/separator";
+import { SliderDemo } from "./ui/slider";
 
 interface Props {
   setColor: React.Dispatch<

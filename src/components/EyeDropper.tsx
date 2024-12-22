@@ -1,5 +1,5 @@
-import { useState, useEffect, forwardRef, useRef } from "react";
 import { toCanvas } from "html-to-image";
+import { forwardRef, useEffect, useRef, useState } from "react";
 
 interface Props {
   setColor: React.Dispatch<React.SetStateAction<[number, number, number]>>;
