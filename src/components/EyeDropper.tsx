@@ -9,7 +9,6 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
   ({ setColor }, svgRef) => {
     const [position, setPosition] = useState({ x: 0, y: 0 });
     const [ctx, setCtx] = useState<CanvasRenderingContext2D | null>(null);
-    //const [ctxData, setCtxData] = useState<Uint8ClampedArray | null>(null);
     const [rect, setRect] = useState({ top: 0, bottom: 0, left: 0, right: 0 });
     const [pixelData, setPixelData] = useState<Uint8ClampedArray | null>(null);
 
@@ -102,7 +101,7 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
             centerX - dd,
             centerY - dd,
             pixelSize + 2 * dd,
-            pixelSize + 2 * dd
+            pixelSize + 2 * dd,
           );
 
           ctx.strokeStyle = "white";
@@ -154,7 +153,7 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
     }, [ctx, rect, s]);
 
     async function getContext(
-      node: HTMLElement
+      node: HTMLElement,
     ): Promise<CanvasRenderingContext2D | null> {
       const pixelRatio = window.devicePixelRatio;
       const width = node.clientWidth / pixelRatio;
@@ -213,5 +212,5 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
         />
       </div>
     );
-  }
+  },
 );

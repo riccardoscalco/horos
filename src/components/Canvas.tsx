@@ -34,7 +34,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
       backgroundColor,
       backgroundNoise,
     },
-    svgRef
+    svgRef,
   ) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
@@ -96,7 +96,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
         imageSize
           ? getRescaledImageSize(imageSize, viewBox, MARGIN)
           : { width: 0, height: 0 },
-      [imageSize]
+      [imageSize],
     );
 
     const handleImageLoad = (event: React.SyntheticEvent<HTMLImageElement>) => {
@@ -425,13 +425,13 @@ export const Canvas = forwardRef<HTMLElement, Props>(
         )}
       </div>
     );
-  }
+  },
 );
 
 function getFramePath(
   rescaledImageSize: { width: number; height: number },
   side: string,
-  frameWidth: number
+  frameWidth: number,
 ) {
   const d = frameWidth;
   const w = rescaledImageSize.width + 2 * d;
@@ -454,7 +454,7 @@ function getFramePath(
 function getRescaledImageSize(
   { width, height }: { width: number; height: number },
   { width: viewWidth, height: viewHeight }: { width: number; height: number },
-  margin: number
+  margin: number,
 ): { width: number; height: number } {
   const ratio = width / height;
   const maxWidth = viewWidth - 2 * margin;
@@ -463,26 +463,4 @@ function getRescaledImageSize(
   return ratio >= 1
     ? { width: maxWidth, height: maxWidth / ratio }
     : { width: maxHeight * ratio, height: maxHeight };
-}
-
-{
-  /* <svg
-  xmlns="http://www.w3.org/2000/svg"
-  version="1.1"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  xmlns:svgjs="http://svgjs.dev/svgjs"
-  viewBox="0 0 700 700"
-  width="700"
-  height="700"
-  opacity="0.37"
->
-  <defs></defs>
-  <rect width="700" height="700" fill="#faf9f9ff"></rect>
-  <rect
-    width="700"
-    height="700"
-    fill="#9013fe"
-    filter="url(#nnnoise-filter)"
-  ></rect>
-</svg>; */
 }

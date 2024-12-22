@@ -1,10 +1,10 @@
-import { useState, useRef } from "react";
-import { Controls } from "./components/Controls";
+import { useRef, useState } from "react";
 import { Canvas } from "./components/Canvas";
-import { FileUploader } from "./components/FileUploader";
-import { Sidebar } from "./components/Sidebar";
+import { Controls } from "./components/Controls";
 import { DownloadButton } from "./components/DownloadButton";
 import { EyeDropper } from "./components/EyeDropper";
+import { FileUploader } from "./components/FileUploader";
+import { Sidebar } from "./components/Sidebar";
 
 function App() {
   const [url, setUrl] = useState<string | null>(null);
