@@ -30,11 +30,7 @@ export const SliderDemo = ({
       <Slider.Track className="relative h-[3px] grow rounded-full bg-gray-700">
         <Slider.Range className="absolute h-full rounded-full bg-white" />
       </Slider.Track>
-      <Slider.Thumb
-        className={thumbStyle}
-        // className="block size-4 rounded-[10px] bg-white shadow-[0_2px_10px] shadow-gray-400 hover:bg-violet-300 focus:shadow-[0_0_0_5px] focus:shadow-gray-500 focus:outline-none"
-        aria-label="Volume"
-      />
+      <Slider.Thumb className={thumbStyle} aria-label="Volume" />
     </Slider.Root>
   </form>
 );
