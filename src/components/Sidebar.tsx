@@ -23,7 +23,10 @@ interface Props {
 }
 
 const textureButtonClass =
-  "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200";
+  "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-ring focus-visible:border-none";
+
+const buttonClass =
+  "w-5 h-5 focus-visible:outline-none focus-visible:ring focus-visible:ring-ring";
 
 export function Sidebar({
   setColor,
@@ -53,11 +56,11 @@ export function Sidebar({
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
-              className="rounded-full bg-black w-5 h-5"
+              className={`bg-black rounded-full ${buttonClass}`}
               onClick={() => setColor([0, 0, 0])}
             ></button>
             <button
-              className="rounded-full bg-white w-5 h-5"
+              className={`bg-white rounded-full ${buttonClass}`}
               onClick={() => setColor([255, 255, 255])}
             ></button>
           </div>
@@ -177,7 +180,7 @@ export function Sidebar({
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
-              className="rounded w-5 h-5 overflow-clip"
+              className={`rounded overflow-clip ${buttonClass}`}
               onClick={() => {
                 setBackgroundColor(null);
                 setBackgroundUrl(null);
@@ -186,14 +189,14 @@ export function Sidebar({
               <TransparencyGridIcon className="w-full h-full"></TransparencyGridIcon>
             </button>
             <button
-              className="rounded bg-neutral-50 w-5 h-5"
+              className={`rounded bg-neutral-50 ${buttonClass}`}
               onClick={() => {
                 setBackgroundColor([240, 0, 98]);
                 setBackgroundUrl(null);
               }}
             ></button>
             <button
-              className="rounded bg-neutral-500 w-5 h-5"
+              className={`rounded bg-neutral-500 ${buttonClass}`}
               onClick={() => {
                 setBackgroundColor([240, 0, 45]);
                 setBackgroundUrl(null);

@@ -8,6 +8,9 @@ interface Props {
   onValueChange: (value: [number]) => void;
 }
 
+const thumbStyle =
+  "block size-3 rounded-full bg-gray-100 shadow-[0_2px_10px] shadow-gray-400 hover:bg-gray-200 focus:shadow-[0_0_0_5px] focus:shadow-ring focus:outline-none";
+
 export const SliderDemo = ({
   defaultValue,
   min,
@@ -28,7 +31,8 @@ export const SliderDemo = ({
         <Slider.Range className="absolute h-full rounded-full bg-white" />
       </Slider.Track>
       <Slider.Thumb
-        className="block size-4 rounded-[10px] bg-white shadow-[0_2px_10px] shadow-gray-400 hover:bg-violet-300 focus:shadow-[0_0_0_5px] focus:shadow-gray-500 focus:outline-none"
+        className={thumbStyle}
+        // className="block size-4 rounded-[10px] bg-white shadow-[0_2px_10px] shadow-gray-400 hover:bg-violet-300 focus:shadow-[0_0_0_5px] focus:shadow-gray-500 focus:outline-none"
         aria-label="Volume"
       />
     </Slider.Root>
