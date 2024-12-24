@@ -9,7 +9,7 @@ interface Props {
 }
 
 const thumbStyle =
-  "block size-3 rounded-full bg-gray-100 shadow-[0_2px_10px] shadow-gray-400 hover:bg-gray-200 focus:shadow-[0_0_0_5px] focus:shadow-ring focus:outline-none";
+  "block size-3 rounded-full bg-gray-100 shadow-[0_2px_10px] shadow-gray-400 hover:bg-gray-200 focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-none";
 
 export const SliderDemo = ({
   defaultValue,
