@@ -25,18 +25,13 @@ function App() {
 
   return (
     <>
-      <div className="flex items-center justify-center w-full h-full gap-5">
-        <Sidebar
-          setColor={setColor}
-          setBackgroundUrl={setBackgroundUrl}
-          backgroundColor={backgroundColor}
-          setBackgroundColor={setBackgroundColor}
-          backgroundNoise={backgroundNoise}
-          setBackgroundNoise={setBackgroundNoise}
-          setFrameWidth={setFrameWidth}
-          isEyeDropperActive={isEyeDropperActive}
-          activateEyeDropper={activateEyeDropper}
-        ></Sidebar>
+      <div className="flex portrait:flex-col items-center justify-center w-full h-full gap-5">
+        <Controls
+          setUrl={setUrl}
+          scale={scale}
+          setScale={setScale}
+          setTranslate={setTranslate}
+        ></Controls>
         <section className="w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center border-dashed border border-slate-900">
           {url ? (
             <div
@@ -61,12 +56,17 @@ function App() {
             <FileUploader setUrl={setUrl}></FileUploader>
           )}
         </section>
-        <Controls
-          setUrl={setUrl}
-          scale={scale}
-          setScale={setScale}
-          setTranslate={setTranslate}
-        ></Controls>
+        <Sidebar
+          setColor={setColor}
+          setBackgroundUrl={setBackgroundUrl}
+          backgroundColor={backgroundColor}
+          setBackgroundColor={setBackgroundColor}
+          backgroundNoise={backgroundNoise}
+          setBackgroundNoise={setBackgroundNoise}
+          setFrameWidth={setFrameWidth}
+          isEyeDropperActive={isEyeDropperActive}
+          activateEyeDropper={activateEyeDropper}
+        ></Sidebar>
         {isEyeDropperActive && (
           <EyeDropper
             setColor={

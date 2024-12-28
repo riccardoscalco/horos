@@ -40,8 +40,8 @@ export function Sidebar({
   setBackgroundUrl,
 }: Props) {
   return (
-    <section className="font-mono w-48 flex flex-col gap-3">
-      <section className="bg-gray-300 p-4 rounded-sm">
+    <section className="font-mono landscape:w-48 flex landscape:flex-col gap-3">
+      <section className="bg-gray-300 flex flex-col gap-3 p-4 rounded-sm portrait:w-48">
         <SliderDemo
           defaultValue={30}
           min={10}
@@ -51,8 +51,7 @@ export function Sidebar({
             setFrameWidth(value);
           }}
         ></SliderDemo>
-      </section>
-      <section className="bg-gray-300 flex flex-col gap-3 p-4 rounded-sm">
+        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
@@ -176,7 +175,7 @@ export function Sidebar({
           ></button>
         </div>
       </section>
-      <section className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm">
+      <section className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm portrait:w-48">
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
