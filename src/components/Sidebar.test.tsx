@@ -1,12 +1,14 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Sidebar } from "./Sidebar";
 
 function renderSidebar(overrides = {}) {
   const props = {
+    color: [0, 0, 0] as [number, number, number] | string,
     setColor: vi.fn(),
-    backgroundColor: null,
+    backgroundUrl: null as string | null,
+    backgroundColor: null as [number, number, number] | null,
     setBackgroundColor: vi.fn(),
     backgroundNoise: false,
     setBackgroundNoise: vi.fn(),
@@ -106,6 +108,28 @@ describe("Sidebar", () => {
       expect(setColor).toHaveBeenCalledWith("wood8");
     });
 
+    it("marks only the swatch of the current frame color as selected", () => {
+      renderSidebar({ color: "wood8" });
+
+      expect(
+        screen.getByRole("button", { name: "Texture wood8" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      expect(
+        screen.getByRole("button", { name: "Black frame" }),
+      ).toHaveAttribute("aria-pressed", "false");
+    });
+
+    it("marks no swatch as selected for a color picked from the image", () => {
+      renderSidebar({ color: [12, 34, 56] });
+
+      expect(
+        within(screen.getByRole("region", { name: "Frame" })).queryAllByRole(
+          "button",
+          { pressed: true },
+        ),
+      ).toHaveLength(0);
+    });
+
     it("turns on the eyedropper when the pipette button is clicked", async () => {
       const { activateEyeDropper } = renderSidebar();
 
@@ -149,6 +173,36 @@ describe("Sidebar", () => {
 
       expect(setBackgroundColor).toHaveBeenCalledWith([240, 0, 45]);
       expect(setBackgroundUrl).toHaveBeenCalledWith(null);
+    });
+
+    it("marks Transparent background as selected when there is no background", () => {
+      renderSidebar();
+
+      expect(
+        screen.getByRole("button", { name: "Transparent background" }),
+      ).toHaveAttribute("aria-pressed", "true");
+    });
+
+    it("marks the dark swatch as selected when the background is dark gray", () => {
+      renderSidebar({ backgroundColor: [240, 0, 45] });
+
+      expect(
+        screen.getByRole("button", { name: "Dark background" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      expect(
+        screen.getByRole("button", { name: "Transparent background" }),
+      ).toHaveAttribute("aria-pressed", "false");
+    });
+
+    it("marks no background swatch as selected when a background image is set", () => {
+      renderSidebar({
+        backgroundColor: [240, 0, 45],
+        backgroundUrl: "blob:wall",
+      });
+
+      expect(
+        screen.getByRole("button", { name: "Dark background" }),
+      ).toHaveAttribute("aria-pressed", "false");
     });
 
     it("turns on background noise when the dice button is clicked", async () => {

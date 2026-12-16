@@ -32,7 +32,11 @@ function App() {
           setScale={setScale}
           setTranslate={setTranslate}
         ></Controls>
-        <section className="w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center border-dashed border border-slate-900">
+        <section
+          className={`w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center rounded-xl overflow-hidden ${
+            url ? "border" : "border-2 border-dashed border-gray-300"
+          }`}
+        >
           {url ? (
             <div
               className="w-full h-full relative"
@@ -57,7 +61,9 @@ function App() {
           )}
         </section>
         <Sidebar
+          color={color}
           setColor={setColor}
+          backgroundUrl={backgroundUrl}
           setBackgroundUrl={setBackgroundUrl}
           backgroundColor={backgroundColor}
           setBackgroundColor={setBackgroundColor}

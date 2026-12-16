@@ -1,5 +1,6 @@
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
 import { PipetteIcon, SprayCanIcon } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { BackgroundUploader } from "./BackgroundUploader";
 import { HslColorPicker } from "./HslColorPicker";
 import { TooltipButton } from "./TooltipButton";
@@ -7,9 +8,11 @@ import { Separator } from "./ui/separator";
 import { SliderDemo } from "./ui/slider";
 
 interface Props {
+  color: [number, number, number] | string;
   setColor: React.Dispatch<
     React.SetStateAction<string | [number, number, number]>
   >;
+  backgroundUrl: string | null;
   backgroundColor: [number, number, number] | null;
   setBackgroundColor: React.Dispatch<
     React.SetStateAction<[number, number, number] | null>
@@ -22,16 +25,45 @@ interface Props {
   setBackgroundUrl: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
+const textures = [
+  "wood4",
+  "wood8",
+  "wood12",
+  "wood241",
+  "wood251",
+  "wood261",
+  "wood271",
+  "wood281",
+  "wood291",
+  "wood301",
+  "wood311",
+];
+
+const LIGHT_BACKGROUND: [number, number, number] = [240, 0, 98];
+const DARK_BACKGROUND: [number, number, number] = [240, 0, 45];
+
+const panelClass =
+  "bg-card text-card-foreground border rounded-xl flex flex-col gap-3 p-4 portrait:flex-1 portrait:min-w-0";
+
 const textureButtonClass =
   "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:border-none";
 
-const headingClass = "text-xs font-bold uppercase tracking-wider text-gray-600";
+const headingClass = "text-[11px] font-normal uppercase tracking-wider text-muted-foreground";
 
 const buttonClass =
-  "w-5 h-5 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
+  "w-5 h-5 border border-gray-300 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
+
+const selectedClass = "outline-2 outline-offset-2 outline-primary";
+
+const isSameColor = (
+  a: [number, number, number] | string | null,
+  b: [number, number, number],
+) => Array.isArray(a) && a.every((value, i) => value === b[i]);
 
 export function Sidebar({
+  color,
   setColor,
+  backgroundUrl,
   backgroundColor,
   setBackgroundColor,
   setBackgroundNoise,
@@ -41,12 +73,14 @@ export function Sidebar({
   isEyeDropperActive,
   setBackgroundUrl,
 }: Props) {
+  // An uploaded background image hides the color swatches' choice.
+  const isBackground = (value: [number, number, number] | null) =>
+    !backgroundUrl &&
+    (value === null ? backgroundColor === null : isSameColor(backgroundColor, value));
+
   return (
-    <section className="font-mono landscape:w-48 flex landscape:flex-col gap-3">
-      <section
-        aria-labelledby="frame-heading"
-        className="bg-gray-300 flex flex-col gap-3 p-4 rounded-sm portrait:w-48"
-      >
+    <section className="landscape:w-48 portrait:w-[80vw] portrait:max-w-[80vh] flex landscape:flex-col gap-3">
+      <section aria-labelledby="frame-heading" className={panelClass}>
         <h2 id="frame-heading" className={headingClass}>
           Frame
         </h2>
@@ -60,17 +94,27 @@ export function Sidebar({
             setFrameWidth(value);
           }}
         ></SliderDemo>
-        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-border"></Separator>
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
-              className={`bg-black rounded-full ${buttonClass}`}
+              className={cn(
+                "bg-black rounded-full",
+                buttonClass,
+                isSameColor(color, [0, 0, 0]) && selectedClass,
+              )}
               aria-label="Black frame"
+              aria-pressed={isSameColor(color, [0, 0, 0])}
               onClick={() => setColor([0, 0, 0])}
             ></button>
             <button
-              className={`bg-white rounded-full ${buttonClass}`}
+              className={cn(
+                "bg-white rounded-full",
+                buttonClass,
+                isSameColor(color, [255, 255, 255]) && selectedClass,
+              )}
               aria-label="White frame"
+              aria-pressed={isSameColor(color, [255, 255, 255])}
               onClick={() => setColor([255, 255, 255])}
             ></button>
           </div>
@@ -85,132 +129,41 @@ export function Sidebar({
             <PipetteIcon />
           </TooltipButton>
         </div>
-        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-border"></Separator>
         <div className="flex flex-wrap items-center gap-2">
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood4"
-            style={{
-              backgroundImage: "url('/assets/textures/wood4-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood4");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood8"
-            style={{
-              backgroundImage: "url('/assets/textures/wood8-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood8");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood12"
-            style={{
-              backgroundImage: "url('/assets/textures/wood12-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood12");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood241"
-            style={{
-              backgroundImage: "url('/assets/textures/wood241-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood241");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood251"
-            style={{
-              backgroundImage: "url('/assets/textures/wood251-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood251");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood261"
-            style={{
-              backgroundImage: "url('/assets/textures/wood261-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood261");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood271"
-            style={{
-              backgroundImage: "url('/assets/textures/wood271-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood271");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood281"
-            style={{
-              backgroundImage: "url('/assets/textures/wood281-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood281");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood291"
-            style={{
-              backgroundImage: "url('/assets/textures/wood291-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood291");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood301"
-            style={{
-              backgroundImage: "url('/assets/textures/wood301-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood301");
-            }}
-          ></button>
-          <button
-            className={textureButtonClass}
-            aria-label="Texture wood311"
-            style={{
-              backgroundImage: "url('/assets/textures/wood311-small.png')",
-            }}
-            onClick={() => {
-              setColor("wood311");
-            }}
-          ></button>
+          {textures.map((texture) => (
+            <button
+              key={texture}
+              className={cn(
+                textureButtonClass,
+                color === texture && selectedClass,
+              )}
+              aria-label={`Texture ${texture}`}
+              aria-pressed={color === texture}
+              style={{
+                backgroundImage: `url('/assets/textures/${texture}-small.png')`,
+              }}
+              onClick={() => {
+                setColor(texture);
+              }}
+            ></button>
+          ))}
         </div>
       </section>
-      <section
-        aria-labelledby="background-heading"
-        className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm portrait:w-48"
-      >
+      <section aria-labelledby="background-heading" className={panelClass}>
         <h2 id="background-heading" className={headingClass}>
           Background
         </h2>
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
-              className={`rounded overflow-clip ${buttonClass}`}
+              className={cn(
+                "rounded overflow-clip",
+                buttonClass,
+                isBackground(null) && selectedClass,
+              )}
               aria-label="Transparent background"
+              aria-pressed={isBackground(null)}
               onClick={() => {
                 setBackgroundColor(null);
                 setBackgroundUrl(null);
@@ -219,18 +172,28 @@ export function Sidebar({
               <TransparencyGridIcon className="w-full h-full"></TransparencyGridIcon>
             </button>
             <button
-              className={`rounded bg-neutral-50 ${buttonClass}`}
+              className={cn(
+                "rounded bg-neutral-50",
+                buttonClass,
+                isBackground(LIGHT_BACKGROUND) && selectedClass,
+              )}
               aria-label="Light background"
+              aria-pressed={isBackground(LIGHT_BACKGROUND)}
               onClick={() => {
-                setBackgroundColor([240, 0, 98]);
+                setBackgroundColor(LIGHT_BACKGROUND);
                 setBackgroundUrl(null);
               }}
             ></button>
             <button
-              className={`rounded bg-neutral-500 ${buttonClass}`}
+              className={cn(
+                "rounded bg-neutral-500",
+                buttonClass,
+                isBackground(DARK_BACKGROUND) && selectedClass,
+              )}
               aria-label="Dark background"
+              aria-pressed={isBackground(DARK_BACKGROUND)}
               onClick={() => {
-                setBackgroundColor([240, 0, 45]);
+                setBackgroundColor(DARK_BACKGROUND);
                 setBackgroundUrl(null);
               }}
             ></button>
@@ -244,7 +207,7 @@ export function Sidebar({
             <SprayCanIcon />
           </TooltipButton>
         </div>
-        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-border"></Separator>
         <HslColorPicker
           hue={backgroundColor?.[0] ?? 0}
           saturation={backgroundColor?.[1] ?? 50}
@@ -254,8 +217,8 @@ export function Sidebar({
             setBackgroundUrl(null);
           }}
         ></HslColorPicker>
-        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
-        <div className="mt-2 w-full h-20 bg-gray-400 rounded flex items-center justify-center">
+        <Separator className="h-px bg-border"></Separator>
+        <div className="mt-2 w-full h-20 bg-muted rounded-lg flex items-center justify-center overflow-hidden">
           <BackgroundUploader setUrl={setBackgroundUrl}></BackgroundUploader>
         </div>
       </section>
