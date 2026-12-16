@@ -10,6 +10,12 @@ vi.mock("html-to-image", () => ({
 }));
 
 describe("DownloadButton", () => {
+  it("writes what it does on the button", () => {
+    render(<DownloadButton ref={createRef<HTMLElement>()} />);
+
+    expect(screen.getByRole("button")).toHaveTextContent("Download PNG");
+  });
+
   it("downloads the referenced element as out.png when clicked", async () => {
     const element = document.createElement("div");
     const ref = createRef<HTMLElement>();

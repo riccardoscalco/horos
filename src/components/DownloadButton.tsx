@@ -31,12 +31,11 @@ export const DownloadButton = forwardRef<HTMLElement>((_, svgRef) => {
 
   return (
     <Button
-      size="icon"
-      className="absolute bottom-2 right-2 rounded-full"
-      aria-label="Download PNG"
+      className="absolute bottom-3 right-3 rounded-full"
       onClick={() => downloadPng()}
     >
       <DownloadIcon></DownloadIcon>
+      Download PNG
     </Button>
   );
 });
