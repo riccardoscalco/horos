@@ -16,6 +16,7 @@ function renderCanvas(overrides: Partial<CanvasProps> = {}) {
     backgroundColor: null,
     backgroundNoise: false,
     frameWidth: 30,
+    shadow: "left" as const,
     ...overrides,
   };
   const { container } = render(<Canvas {...props} />);
@@ -53,6 +54,22 @@ describe("Canvas", () => {
     framePieces.forEach((piece) =>
       expect(piece).toHaveAttribute("fill", "rgb(10, 20, 30)"),
     );
+  });
+
+  it.each([
+    ["left", "-30px 0px 15px"],
+    ["top", "0px -30px 15px"],
+    ["right", "30px 0px 15px"],
+    ["bottom", "0px 30px 15px"],
+  ] as const)("casts the frame shadow to the %s", (shadow, offset) => {
+    const { container } = renderCanvas({ shadow });
+    loadArtwork();
+
+    // The long shadow the frame casts on the background.
+    const styles = [...container.querySelectorAll("path")].map(
+      (piece) => piece.getAttribute("style") ?? "",
+    );
+    expect(styles.some((style) => style.includes(offset))).toBe(true);
   });
 
   it("paints the frame with a wood texture when a texture name is chosen", () => {

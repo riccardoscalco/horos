@@ -2,7 +2,7 @@ import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { ImageIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { version } from "../package.json";
-import { Canvas } from "./components/Canvas";
+import { Canvas, type ShadowSide } from "./components/Canvas";
 import { Controls } from "./components/Controls";
 import { DownloadButton } from "./components/DownloadButton";
 import { EyeDropper } from "./components/EyeDropper";
@@ -22,20 +22,23 @@ function App() {
   >(null);
   const [backgroundNoise, setBackgroundNoise] = useState(false);
   const [frameWidth, setFrameWidth] = useState(30);
+  const [shadow, setShadow] = useState<ShadowSide>("left");
   const [isEyeDropperActive, activateEyeDropper] = useState(false);
 
   const svgRef = useRef<HTMLElement>(null);
 
   return (
     <>
-      <div className="flex portrait:flex-col items-center justify-center w-full h-full gap-5">
+      <div className="flex portrait:flex-col items-center-safe justify-center w-full h-full gap-5">
         <Controls
           setUrl={setUrl}
           scale={scale}
           setScale={setScale}
           setTranslate={setTranslate}
         ></Controls>
-        <div className="flex flex-col gap-2">
+        {/* In landscape a grid puts the panels beside the canvas, under the
+            header, so that their tops line up. */}
+        <div className="flex flex-col gap-2 landscape:grid landscape:grid-cols-[auto_auto] landscape:gap-x-5 landscape:items-start">
           <header className="flex items-center justify-between text-xs text-muted-foreground/70">
             <div className="flex items-center gap-1.5">
               <ImageIcon className="size-3.5" aria-hidden="true" />
@@ -54,7 +57,7 @@ function App() {
             </div>
           </header>
           <section
-            className={`w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center rounded-xl overflow-hidden ${
+            className={`landscape:col-start-1 w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center rounded-xl overflow-hidden ${
               url ? "border" : "border-2 border-dashed border-input"
             }`}
           >
@@ -73,6 +76,7 @@ function App() {
                   backgroundColor={backgroundColor}
                   backgroundNoise={backgroundNoise}
                   frameWidth={frameWidth}
+                  shadow={shadow}
                   ref={svgRef}
                 ></Canvas>
                 <DownloadButton ref={svgRef}></DownloadButton>
@@ -81,21 +85,25 @@ function App() {
               <FileUploader setUrl={setUrl}></FileUploader>
             )}
           </section>
+          <div className="landscape:col-start-2 landscape:row-start-2 portrait:mt-3">
+            <Sidebar
+              color={color}
+              setColor={setColor}
+              backgroundUrl={backgroundUrl}
+              setBackgroundUrl={setBackgroundUrl}
+              backgroundColor={backgroundColor}
+              setBackgroundColor={setBackgroundColor}
+              backgroundNoise={backgroundNoise}
+              setBackgroundNoise={setBackgroundNoise}
+              frameWidth={frameWidth}
+              setFrameWidth={setFrameWidth}
+              isEyeDropperActive={isEyeDropperActive}
+              activateEyeDropper={activateEyeDropper}
+              shadow={shadow}
+              setShadow={setShadow}
+            ></Sidebar>
+          </div>
         </div>
-        <Sidebar
-          color={color}
-          setColor={setColor}
-          backgroundUrl={backgroundUrl}
-          setBackgroundUrl={setBackgroundUrl}
-          backgroundColor={backgroundColor}
-          setBackgroundColor={setBackgroundColor}
-          backgroundNoise={backgroundNoise}
-          setBackgroundNoise={setBackgroundNoise}
-          frameWidth={frameWidth}
-          setFrameWidth={setFrameWidth}
-          isEyeDropperActive={isEyeDropperActive}
-          activateEyeDropper={activateEyeDropper}
-        ></Sidebar>
         {isEyeDropperActive && (
           <EyeDropper
             setColor={

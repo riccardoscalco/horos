@@ -10,6 +10,39 @@ interface Props {
   backgroundColor: [number, number, number] | null;
   backgroundNoise: boolean;
   frameWidth: number;
+  shadow: ShadowSide;
+}
+
+export type ShadowSide = "left" | "top" | "bottom" | "right";
+
+// The pieces of a frame lit from the right, so that it casts its shadow to
+// the left, in painting order: the side of the frame each piece fills, and
+// its drop shadow as [x, y, blur, opacity].
+const LEFT_SHADOW_PIECES: [ShadowSide, number[] | null][] = [
+  ["top", [0, 2, 4, 0.2]],
+  ["bottom", [0, -2, 4, 0.1]],
+  ["left", [2, 0, 4, 0.1]],
+  ["left", [-30, 0, 15, 0.3]],
+  ["left", [-14, 0, 7, 0.2]],
+  ["right", [-5, 0, 5, 0.3]],
+  ["bottom", null],
+  ["top", null],
+];
+
+const CLOCKWISE: ShadowSide[] = ["left", "top", "right", "bottom"];
+
+// Turn the light around the frame, a quarter at a time, until the shadow
+// falls on the chosen side.
+function framePieces(shadow: ShadowSide): [ShadowSide, number[] | null][] {
+  const turns = CLOCKWISE.indexOf(shadow);
+  return LEFT_SHADOW_PIECES.map(([side, drop]) => {
+    let rotated = drop;
+    for (let i = 0; i < turns && rotated; i++) {
+      const [x, y, blur, opacity] = rotated;
+      rotated = [-y, x, blur, opacity];
+    }
+    return [CLOCKWISE[(CLOCKWISE.indexOf(side) + turns) % 4], rotated];
+  });
 }
 
 const WIDTH = 1200;
@@ -33,6 +66,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
       frameWidth,
       backgroundColor,
       backgroundNoise,
+      shadow,
     },
     svgRef,
   ) => {
@@ -370,90 +404,24 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     frameWidth
                   })`}
                 >
-                  <path
-                    d={getFramePath(rescaledImageSize, "top", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureTop)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                    style={{
-                      filter: "drop-shadow(0px 2px 4px rgba(0, 0, 0, 0.2))",
-                    }}
-                  ></path>
-                  <path
-                    d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureBottom)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                    style={{
-                      filter: "drop-shadow(0px -2px 4px rgba(0, 0, 0, 0.1))",
-                    }}
-                  ></path>
-                  <path
-                    d={getFramePath(rescaledImageSize, "left", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureLeft)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                    style={{
-                      filter: "drop-shadow(2px 0px 4px rgba(0, 0, 0, 0.1))",
-                    }}
-                  ></path>
-
-                  <path
-                    d={getFramePath(rescaledImageSize, "left", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureLeft)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                    style={{
-                      filter: "drop-shadow(-30px 0px 15px rgba(0, 0, 0, 0.3))",
-                    }}
-                  ></path>
-                  <path
-                    d={getFramePath(rescaledImageSize, "left", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureLeft)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                    style={{
-                      filter: "drop-shadow(-14px 0px 7px rgba(0, 0, 0, 0.2))",
-                    }}
-                  ></path>
-
-                  <path
-                    d={getFramePath(rescaledImageSize, "right", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureRight)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                    style={{
-                      filter: "drop-shadow(-5px 0px 5px rgba(0, 0, 0, 0.3))",
-                    }}
-                  ></path>
-                  <path
-                    d={getFramePath(rescaledImageSize, "bottom", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureBottom)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                  ></path>
-                  <path
-                    d={getFramePath(rescaledImageSize, "top", frameWidth)}
-                    fill={
-                      typeof color === "string"
-                        ? "url(#woodTextureTop)"
-                        : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                    }
-                  ></path>
+                  {framePieces(shadow).map(([side, drop], i) => (
+                    <path
+                      key={i}
+                      d={getFramePath(rescaledImageSize, side, frameWidth)}
+                      fill={
+                        typeof color === "string"
+                          ? `url(#woodTexture${side[0].toUpperCase()}${side.slice(1)})`
+                          : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
+                      }
+                      style={
+                        drop
+                          ? {
+                              filter: `drop-shadow(${drop[0]}px ${drop[1]}px ${drop[2]}px rgba(0, 0, 0, ${drop[3]}))`,
+                            }
+                          : undefined
+                      }
+                    ></path>
+                  ))}
                 </g>
               </g>
             </svg>

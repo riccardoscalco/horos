@@ -8,11 +8,12 @@ import {
 } from "./ui/tooltip";
 
 // A round icon button that shows its name in a tooltip on hover and focus.
-// `active` fills it dark, for buttons that switch something on and off.
+// `active` fills it dark and marks it pressed, for buttons that switch
+// something on and off or pick one of several options.
 export function TooltipButton({
   label,
   side,
-  active = false,
+  active,
   onClick,
   children,
 }: {
@@ -34,6 +35,7 @@ export function TooltipButton({
               active && "bg-primary text-primary-foreground hover:bg-primary/90",
             )}
             aria-label={label}
+            aria-pressed={active}
             onClick={onClick}
           >
             {children}

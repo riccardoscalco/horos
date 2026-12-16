@@ -17,6 +17,8 @@ function renderSidebar(overrides = {}) {
     activateEyeDropper: vi.fn(),
     isEyeDropperActive: false,
     setBackgroundUrl: vi.fn(),
+    shadow: "left" as "left" | "top" | "bottom" | "right",
+    setShadow: vi.fn(),
     ...overrides,
   };
   render(<Sidebar {...props} />);
@@ -144,12 +146,12 @@ describe("Sidebar", () => {
     it("marks no swatch as selected for a color picked from the image", () => {
       renderSidebar({ color: [12, 34, 56] });
 
+      // Only the shadow side stays selected.
       expect(
-        within(screen.getByRole("region", { name: "Frame" })).queryAllByRole(
-          "button",
-          { pressed: true },
-        ),
-      ).toHaveLength(0);
+        within(screen.getByRole("region", { name: "Frame" }))
+          .queryAllByRole("button", { pressed: true })
+          .map((button) => button.getAttribute("aria-label")),
+      ).toEqual(["Shadow on the left"]);
     });
 
     it("turns on the eyedropper when the pipette button is clicked", async () => {
@@ -160,6 +162,44 @@ describe("Sidebar", () => {
       );
 
       expect(activateEyeDropper).toHaveBeenCalledWith(true);
+    });
+  });
+
+  describe("shadow", () => {
+    it("offers the four sides in the frame panel, in the order left, top, bottom, right", () => {
+      renderSidebar();
+      const frame = screen.getByRole("region", { name: "Frame" });
+      const shadow = within(frame).getByRole("group", { name: "Shadow" });
+
+      expect(
+        within(shadow)
+          .getAllByRole("button")
+          .map((button) => button.getAttribute("aria-label")),
+      ).toEqual([
+        "Shadow on the left",
+        "Shadow on top",
+        "Shadow at the bottom",
+        "Shadow on the right",
+      ]);
+    });
+
+    it("marks the current side as selected", () => {
+      renderSidebar({ shadow: "bottom" });
+
+      expect(
+        screen.getByRole("button", { name: "Shadow at the bottom" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      expect(
+        screen.getByRole("button", { name: "Shadow on the left" }),
+      ).toHaveAttribute("aria-pressed", "false");
+    });
+
+    it("casts the shadow to the side that is clicked", async () => {
+      const { setShadow } = renderSidebar();
+
+      await userEvent.click(screen.getByRole("button", { name: "Shadow on top" }));
+
+      expect(setShadow).toHaveBeenCalledWith("top");
     });
   });
 

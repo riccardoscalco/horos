@@ -2,6 +2,7 @@ import { TransparencyGridIcon } from "@radix-ui/react-icons";
 import { PipetteIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BackgroundUploader } from "./BackgroundUploader";
+import type { ShadowSide } from "./Canvas";
 import { HslColorPicker } from "./HslColorPicker";
 import { TooltipButton } from "./TooltipButton";
 import { Separator } from "./ui/separator";
@@ -24,6 +25,8 @@ interface Props {
   activateEyeDropper: React.Dispatch<React.SetStateAction<boolean>>;
   isEyeDropperActive: boolean;
   setBackgroundUrl: React.Dispatch<React.SetStateAction<string | null>>;
+  shadow: ShadowSide;
+  setShadow: React.Dispatch<React.SetStateAction<ShadowSide>>;
 }
 
 const textures = [
@@ -60,6 +63,40 @@ const buttonClass =
 
 const selectedClass = "outline-2 outline-offset-2 outline-primary";
 
+const shadowSides: [ShadowSide, string][] = [
+  ["left", "Shadow on the left"],
+  ["top", "Shadow on top"],
+  ["bottom", "Shadow at the bottom"],
+  ["right", "Shadow on the right"],
+];
+
+// Where the shadow strip sits, centered against one side of the square.
+const shadowStrips: Record<ShadowSide, React.SVGProps<SVGRectElement>> = {
+  left: { x: 1, y: 4.5, width: 2.5, height: 7 },
+  top: { x: 4.5, y: 1, width: 7, height: 2.5 },
+  bottom: { x: 4.5, y: 12.5, width: 7, height: 2.5 },
+  right: { x: 12.5, y: 4.5, width: 2.5, height: 7 },
+};
+
+// A frame, drawn as a square, with its shadow falling on one side.
+function ShadowIcon({ side }: { side: ShadowSide }) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <rect {...shadowStrips[side]} rx={1} fill="currentColor" opacity={0.4} />
+      <rect
+        x={4.25}
+        y={4.25}
+        width={7.5}
+        height={7.5}
+        rx={1}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={1.5}
+      />
+    </svg>
+  );
+}
+
 const isSameColor = (
   a: [number, number, number] | string | null,
   b: [number, number, number],
@@ -78,6 +115,8 @@ export function Sidebar({
   activateEyeDropper,
   isEyeDropperActive,
   setBackgroundUrl,
+  shadow,
+  setShadow,
 }: Props) {
   // An uploaded background image hides the color swatches' choice.
   const isBackground = (value: [number, number, number] | null) =>
@@ -161,6 +200,30 @@ export function Sidebar({
                   setColor(texture);
                 }}
               ></button>
+            ))}
+          </div>
+        </div>
+        <Separator className="h-px bg-border"></Separator>
+        <div
+          role="group"
+          aria-labelledby="shadow-heading"
+          className="flex flex-col gap-2"
+        >
+          <h3 id="shadow-heading" className={subheadingClass}>
+            Shadow
+          </h3>
+          {/* Four round buttons do not fit side by side in a portrait panel. */}
+          <div className="flex items-center justify-between portrait:grid portrait:grid-cols-2 portrait:justify-items-center portrait:gap-2">
+            {shadowSides.map(([side, label]) => (
+              <TooltipButton
+                key={side}
+                label={label}
+                side="bottom"
+                active={shadow === side}
+                onClick={() => setShadow(side)}
+              >
+                <ShadowIcon side={side} />
+              </TooltipButton>
             ))}
           </div>
         </div>
