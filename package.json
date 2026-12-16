@@ -2,6 +2,7 @@
   "name": "horos",
   "private": true,
   "version": "0.0.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "concurrently --kill-others -n TAILWIND,DEV -c yellow,blue \"npm run tailwind\" \"vite\"",

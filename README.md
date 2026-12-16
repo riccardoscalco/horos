@@ -52,3 +52,9 @@ export default tseslint.config({
   },
 });
 ```
+
+## License
+
+The source code is released under the [MIT License](LICENSE).
+
+The wood textures in `public/assets/textures/` are **not** covered by the MIT License. They are third-party images used in this project with the permission of their owner. You may not reuse or redistribute them without obtaining permission from the owner yourself.
