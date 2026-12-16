@@ -31,6 +31,14 @@ describe("Sidebar", () => {
     expect(screen.getByRole("region", { name: "Background" })).toBeTruthy();
   });
 
+  it("titles the solid color and wood choices of the frame", () => {
+    renderSidebar();
+    const frame = screen.getByRole("region", { name: "Frame" });
+
+    expect(within(frame).getByRole("heading", { name: "Solid color" })).toBeTruthy();
+    expect(within(frame).getByRole("heading", { name: "Wood" })).toBeTruthy();
+  });
+
   it("names the eyedropper in a tooltip when the pointer rests on it", async () => {
     renderSidebar();
 

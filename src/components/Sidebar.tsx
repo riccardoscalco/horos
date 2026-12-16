@@ -51,6 +51,8 @@ const textureButtonClass =
 
 const headingClass = "text-xs font-normal uppercase tracking-wider text-muted-foreground";
 
+const subheadingClass = "text-xs font-normal text-muted-foreground";
+
 const buttonClass =
   "w-5 h-5 border border-input focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
 
@@ -97,62 +99,68 @@ export function Sidebar({
           }}
         ></SliderDemo>
         <Separator className="h-px bg-border"></Separator>
-        <div className="flex items-center gap-3 justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              className={cn(
-                "bg-black rounded-full",
-                buttonClass,
-                "w-6 h-6",
-                "border-black",
-                isSameColor(color, [0, 0, 0]) && selectedClass,
-              )}
-              aria-label="Black frame"
-              aria-pressed={isSameColor(color, [0, 0, 0])}
-              onClick={() => setColor([0, 0, 0])}
-            ></button>
-            <button
-              className={cn(
-                "bg-white rounded-full",
-                buttonClass,
-                "w-6 h-6",
-                isSameColor(color, [255, 255, 255]) && selectedClass,
-              )}
-              aria-label="White frame"
-              aria-pressed={isSameColor(color, [255, 255, 255])}
-              onClick={() => setColor([255, 255, 255])}
-            ></button>
+        <div className="flex flex-col gap-2">
+          <h3 className={subheadingClass}>Solid color</h3>
+          <div className="flex items-center gap-3 justify-between">
+            <div className="flex items-center gap-2">
+              <button
+                className={cn(
+                  "bg-black rounded-full",
+                  buttonClass,
+                  "w-6 h-6",
+                  "border-black",
+                  isSameColor(color, [0, 0, 0]) && selectedClass,
+                )}
+                aria-label="Black frame"
+                aria-pressed={isSameColor(color, [0, 0, 0])}
+                onClick={() => setColor([0, 0, 0])}
+              ></button>
+              <button
+                className={cn(
+                  "bg-white rounded-full",
+                  buttonClass,
+                  "w-6 h-6",
+                  isSameColor(color, [255, 255, 255]) && selectedClass,
+                )}
+                aria-label="White frame"
+                aria-pressed={isSameColor(color, [255, 255, 255])}
+                onClick={() => setColor([255, 255, 255])}
+              ></button>
+            </div>
+            <TooltipButton
+              label={
+                isEyeDropperActive ? "Stop picking color" : "Pick color from image"
+              }
+              side="bottom"
+              active={isEyeDropperActive}
+              onClick={() => activateEyeDropper(!isEyeDropperActive)}
+            >
+              <PipetteIcon />
+            </TooltipButton>
           </div>
-          <TooltipButton
-            label={
-              isEyeDropperActive ? "Stop picking color" : "Pick color from image"
-            }
-            side="bottom"
-            active={isEyeDropperActive}
-            onClick={() => activateEyeDropper(!isEyeDropperActive)}
-          >
-            <PipetteIcon />
-          </TooltipButton>
         </div>
         <Separator className="h-px bg-border"></Separator>
-        <div className="flex flex-wrap items-center gap-2">
-          {textures.map((texture) => (
-            <button
-              key={texture}
-              className={cn(
-                textureButtonClass,
-                color === texture && selectedClass,
-              )}
-              aria-label={`Texture ${texture}`}
-              aria-pressed={color === texture}
-              style={{
-                backgroundImage: `url('/assets/textures/${texture}-small.png')`,
-              }}
-              onClick={() => {
-                setColor(texture);
-              }}
-            ></button>
-          ))}
+        <div className="flex flex-col gap-2">
+          <h3 className={subheadingClass}>Wood</h3>
+          <div className="flex flex-wrap items-center gap-2">
+            {textures.map((texture) => (
+              <button
+                key={texture}
+                className={cn(
+                  textureButtonClass,
+                  color === texture && selectedClass,
+                )}
+                aria-label={`Texture ${texture}`}
+                aria-pressed={color === texture}
+                style={{
+                  backgroundImage: `url('/assets/textures/${texture}-small.png')`,
+                }}
+                onClick={() => {
+                  setColor(texture);
+                }}
+              ></button>
+            ))}
+          </div>
         </div>
       </section>
       <section aria-labelledby="background-heading" className={panelClass}>
