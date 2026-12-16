@@ -25,6 +25,7 @@ body,
 /* Faint flowers, leaves and dots scattered behind the interface, never
    inside the canvas. The tile repeats seamlessly. */
 body {
+  background-color: #fbfbfc;
   background-image: url("./assets/pattern.svg");
 }
 
