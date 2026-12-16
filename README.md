@@ -6,6 +6,8 @@ A frame does the same for an image: it draws the line between the picture and th
 
 For a fuller discussion (in Italian), see Roberta Ioli, [*Confine, limite, soglia*](https://aulalettere.scuola.zanichelli.it/sezioni-lettere/il-passato-ci-parla/confine-limite-soglia/), Aula di lettere, Zanichelli, 2016.
 
+![Screenshot of the horos app: a black-and-white photo inside a black frame, with frame, color and background controls on the left](public/assets/app.jpg)
+
 # React + TypeScript + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
