@@ -11,6 +11,7 @@ interface Props {
   backgroundNoise: boolean;
   frameWidth: number;
   shadow: ShadowSide;
+  isEyeDropperActive: boolean;
 }
 
 export type ShadowSide = "left" | "top" | "bottom" | "right";
@@ -72,6 +73,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
       backgroundColor,
       backgroundNoise,
       shadow,
+      isEyeDropperActive,
     },
     svgRef,
   ) => {
@@ -223,6 +225,15 @@ export const Canvas = forwardRef<HTMLElement, Props>(
               onTouchMove={handleTouchMove}
               onTouchEnd={handleTouchEnd}
               onTouchCancel={handleTouchEnd}
+              // A hand says the image can be dragged, except while the eye
+              // dropper hides the pointer to show its magnifier.
+              className={
+                isEyeDropperActive
+                  ? undefined
+                  : isPanning
+                    ? "cursor-grabbing"
+                    : "cursor-grab"
+              }
               style={{ borderWidth: 0 }}
             >
               <defs>

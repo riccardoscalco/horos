@@ -17,6 +17,7 @@ function renderCanvas(overrides: Partial<CanvasProps> = {}) {
     backgroundNoise: false,
     frameWidth: 30,
     shadow: "left" as const,
+    isEyeDropperActive: false,
     ...overrides,
   };
   const { container } = render(<Canvas {...props} />);
@@ -159,5 +160,26 @@ describe("Canvas", () => {
     fireEvent.mouseMove(svg, { clientX: 130, clientY: 80 });
 
     expect(setTranslate).toHaveBeenCalledWith({ x: 30, y: -20 });
+  });
+
+  it("shows an open hand over the image and a closed one while dragging", () => {
+    const { container } = renderCanvas();
+    loadArtwork();
+    const svg = container.querySelector("svg") as SVGSVGElement;
+
+    expect(svg).toHaveClass("cursor-grab");
+    fireEvent.mouseDown(svg, { clientX: 100, clientY: 100 });
+    expect(svg).toHaveClass("cursor-grabbing");
+    fireEvent.mouseUp(svg);
+    expect(svg).toHaveClass("cursor-grab");
+  });
+
+  it("shows no hand while the eye dropper is active", () => {
+    const { container } = renderCanvas({ isEyeDropperActive: true });
+    loadArtwork();
+    const svg = container.querySelector("svg") as SVGSVGElement;
+
+    expect(svg).not.toHaveClass("cursor-grab");
+    expect(svg).not.toHaveClass("cursor-grabbing");
   });
 });

@@ -96,6 +96,7 @@ function App() {
                   backgroundNoise={backgroundNoise}
                   frameWidth={frameWidth}
                   shadow={shadow}
+                  isEyeDropperActive={isEyeDropperActive}
                   ref={svgRef}
                 ></Canvas>
               </div>
