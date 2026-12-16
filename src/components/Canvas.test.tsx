@@ -72,6 +72,40 @@ describe("Canvas", () => {
     expect(styles.some((style) => style.includes(offset))).toBe(true);
   });
 
+  it.each(["left", "top", "right", "bottom"] as const)(
+    "clips the inner shadows to the frame but not the shadow cast to the %s",
+    (shadow) => {
+      const { container } = renderCanvas({ shadow });
+      loadArtwork();
+
+      // The frame's outer size: the farthest corner of its pieces.
+      const pieces = [...container.querySelectorAll("path")];
+      const [w, h] = pieces
+        .flatMap((piece) => [
+          ...piece.getAttribute("d")!.matchAll(/L ([\d.]+) ([\d.]+)/g),
+        ])
+        .reduce(
+          ([mw, mh], [, x, y]) => [Math.max(mw, +x), Math.max(mh, +y)],
+          [0, 0],
+        );
+      const clip = container.querySelector("clipPath")!;
+      expect(clip.querySelector("rect")).toHaveAttribute("width", String(w));
+      expect(clip.querySelector("rect")).toHaveAttribute("height", String(h));
+
+      const shadowed = pieces.filter((piece) =>
+        piece.getAttribute("style")?.includes("drop-shadow"),
+      );
+      const isCast = (piece: Element) =>
+        / (-?30|-?14)px/.test(piece.getAttribute("style")!);
+      expect(shadowed.filter(isCast)).toHaveLength(2);
+      shadowed.forEach((piece) =>
+        isCast(piece)
+          ? expect(piece).not.toHaveAttribute("clip-path")
+          : expect(piece).toHaveAttribute("clip-path", `url(#${clip.id})`),
+      );
+    },
+  );
+
   it("paints the frame with a wood texture when a texture name is chosen", () => {
     const { container } = renderCanvas({ color: "wood8" });
     loadArtwork();

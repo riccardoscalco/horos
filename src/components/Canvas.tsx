@@ -33,15 +33,20 @@ const CLOCKWISE: ShadowSide[] = ["left", "top", "right", "bottom"];
 
 // Turn the light around the frame, a quarter at a time, until the shadow
 // falls on the chosen side.
-function framePieces(shadow: ShadowSide): [ShadowSide, number[] | null][] {
+// Each piece also says whether its drop shadow is cast on the background,
+// that is, from the left piece out to the left.
+function framePieces(
+  shadow: ShadowSide,
+): [ShadowSide, number[] | null, boolean][] {
   const turns = CLOCKWISE.indexOf(shadow);
   return LEFT_SHADOW_PIECES.map(([side, drop]) => {
+    const cast = side === "left" && drop !== null && drop[0] < 0;
     let rotated = drop;
     for (let i = 0; i < turns && rotated; i++) {
       const [x, y, blur, opacity] = rotated;
       rotated = [-y, x, blur, opacity];
     }
-    return [CLOCKWISE[(CLOCKWISE.indexOf(side) + turns) % 4], rotated];
+    return [CLOCKWISE[(CLOCKWISE.indexOf(side) + turns) % 4], rotated, cast];
   });
 }
 
@@ -404,9 +409,18 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                     frameWidth
                   })`}
                 >
-                  {framePieces(shadow).map(([side, drop], i) => (
+                  {/* The frame's inner shadows are clipped to its outer edge,
+                      or their blur would show around it on every side. */}
+                  <clipPath id="frameClip">
+                    <rect
+                      width={rescaledImageSize.width + 2 * frameWidth}
+                      height={rescaledImageSize.height + 2 * frameWidth}
+                    />
+                  </clipPath>
+                  {framePieces(shadow).map(([side, drop, cast], i) => (
                     <path
                       key={i}
+                      clipPath={drop && !cast ? "url(#frameClip)" : undefined}
                       d={getFramePath(rescaledImageSize, side, frameWidth)}
                       fill={
                         typeof color === "string"
