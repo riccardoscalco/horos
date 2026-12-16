@@ -15,26 +15,43 @@ function pixelSample() {
   return data;
 }
 
-describe("EyeDropper", () => {
-  it("picks the color under the magnifier when clicked", async () => {
-    // jsdom has no canvas drawing support: the magnifier draws nothing.
-    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
-    const getImageData = vi.fn(() => ({ data: pixelSample() }));
-    vi.mocked(toCanvas).mockResolvedValue({
-      getContext: () => ({ scale: vi.fn(), getImageData }),
-    } as unknown as HTMLCanvasElement);
+async function renderEyeDropper() {
+  // jsdom has no canvas drawing support: the magnifier draws nothing.
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  const getImageData = vi.fn(() => ({ data: pixelSample() }));
+  vi.mocked(toCanvas).mockResolvedValue({
+    getContext: () => ({ scale: vi.fn(), getImageData }),
+  } as unknown as HTMLCanvasElement);
 
-    const artwork = document.createElement("div");
-    artwork.getBoundingClientRect = () =>
-      ({ top: 0, left: 0, right: 500, bottom: 500 }) as DOMRect;
-    const ref = createRef<HTMLElement>();
-    ref.current = artwork;
-    const setColor = vi.fn();
-    const { container } = render(<EyeDropper ref={ref} setColor={setColor} />);
-    await act(async () => {}); // let the snapshot of the artwork resolve
+  const artwork = document.createElement("div");
+  artwork.getBoundingClientRect = () =>
+    ({ top: 0, left: 0, right: 500, bottom: 500 }) as DOMRect;
+  const ref = createRef<HTMLElement>();
+  ref.current = artwork;
+  const setColor = vi.fn();
+  const { container } = render(<EyeDropper ref={ref} setColor={setColor} />);
+  await act(async () => {}); // let the snapshot of the artwork resolve
+
+  return {
+    magnifier: container.firstChild as HTMLElement,
+    getImageData,
+    setColor,
+  };
+}
+
+describe("EyeDropper", () => {
+  it("shows the magnifier on the center of the artwork without waiting for the pointer", async () => {
+    const { magnifier, getImageData } = await renderEyeDropper();
+
+    expect(getImageData).toHaveBeenCalledWith(243, 243, 15, 15);
+    expect(magnifier).toHaveStyle({ visibility: "visible" });
+  });
+
+  it("picks the color under the magnifier when clicked", async () => {
+    const { magnifier, getImageData, setColor } = await renderEyeDropper();
 
     fireEvent.mouseMove(window, { clientX: 250, clientY: 250 });
-    fireEvent.click(container.firstChild as HTMLElement);
+    fireEvent.click(magnifier);
 
     expect(getImageData).toHaveBeenCalledWith(243, 243, 15, 15);
     expect(setColor).toHaveBeenCalledWith([10, 20, 30]);

@@ -117,6 +117,11 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
         x: left + (right - left) / 2,
         y: top + (bottom - top) / 2,
       });
+      // Fill the magnifier at the center as soon as the snapshot is ready,
+      // so it shows up without waiting for the pointer to move.
+      if (ctx) {
+        getColor((right - left) / 2, (bottom - top) / 2, ctx);
+      }
       const handleMouseMove = (e: MouseEvent) => {
         const x0 = e.clientX;
         const y0 = e.clientY;
@@ -183,6 +188,8 @@ export const EyeDropper = forwardRef<HTMLElement, Props>(
           width: `${s}px`,
           height: `${s}px`,
           backgroundColor: "transparent",
+          // Nothing to show until the snapshot of the artwork is ready.
+          visibility: pixelData ? "visible" : "hidden",
           borderRadius: "50%",
           display: "flex",
           justifyContent: "center",
