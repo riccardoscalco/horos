@@ -23,10 +23,10 @@ interface Props {
 }
 
 const textureButtonClass =
-  "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-ring focus-visible:border-none";
+  "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:border-none";
 
 const buttonClass =
-  "w-5 h-5 focus-visible:outline-none focus-visible:ring focus-visible:ring-ring";
+  "w-5 h-5 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
 
 export function Sidebar({
   setColor,
@@ -51,7 +51,7 @@ export function Sidebar({
             setFrameWidth(value);
           }}
         ></SliderDemo>
-        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button
@@ -72,7 +72,7 @@ export function Sidebar({
             <PipetteIcon />
           </Button>
         </div>
-        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
         <div className="flex flex-wrap items-center gap-2">
           <button
             className={textureButtonClass}
@@ -211,7 +211,7 @@ export function Sidebar({
             <Dice5Icon />
           </Button>
         </div>
-        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
         <HslColorPicker
           hue={backgroundColor?.[0] ?? 0}
           saturation={backgroundColor?.[1] ?? 50}
@@ -221,7 +221,7 @@ export function Sidebar({
             setBackgroundUrl(null);
           }}
         ></HslColorPicker>
-        <Separator className="h-[1px] bg-gray-400 opacity-35"></Separator>
+        <Separator className="h-px bg-gray-400 opacity-35"></Separator>
         <div className="mt-2 w-full h-20 bg-gray-400 rounded flex items-center justify-center">
           <BackgroundUploader setUrl={setBackgroundUrl}></BackgroundUploader>
         </div>

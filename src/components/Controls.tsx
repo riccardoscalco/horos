@@ -32,7 +32,7 @@ export function Controls({
       >
         <ZoomOutIcon></ZoomOutIcon>
       </Button>
-      <Separator className="my-3 portrait:h-full portrait:w-[1px]" />
+      <Separator className="my-3 portrait:h-full portrait:w-px" />
       <Button
         size="icon"
         variant="secondary"
@@ -41,7 +41,7 @@ export function Controls({
       >
         <MarginIcon strokeWidth={0.3} stroke={"black"} />
       </Button>
-      <Separator className="my-3 portrait:h-full portrait:w-[1px]" />
+      <Separator className="my-3 portrait:h-full portrait:w-px" />
       <Button
         size="icon"
         variant="secondary"

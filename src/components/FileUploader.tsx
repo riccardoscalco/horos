@@ -1,4 +1,4 @@
-import { DragEvent, ChangeEvent, useState } from "react";
+import { type DragEvent, type ChangeEvent, useState } from "react";
 
 interface Props {
   setUrl: React.Dispatch<React.SetStateAction<string | null>>;
@@ -41,8 +41,8 @@ export const FileUploader = ({ setUrl }: Props) => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`w-full h-full flex flex-col items-center justify-center bg-opacity-30 ${
-        dragActive ? "bg-blue-100" : "bg-white"
+      className={`w-full h-full flex flex-col items-center justify-center ${
+        dragActive ? "bg-blue-100/30" : "bg-white/30"
       }`}
     >
       <p>Drag a file here or click to choose one.</p>
@@ -56,7 +56,7 @@ export const FileUploader = ({ setUrl }: Props) => {
       <label
         tabIndex={0}
         htmlFor="fileInput"
-        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

@@ -1,4 +1,4 @@
-import { DragEvent, ChangeEvent, useState } from "react";
+import { type DragEvent, type ChangeEvent, useState } from "react";
 import { ImagePlusIcon } from "lucide-react";
 
 interface Props {
@@ -42,8 +42,8 @@ export const BackgroundUploader = ({ setUrl }: Props) => {
       onDragOver={handleDragOver}
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className={`w-full h-full flex flex-col items-center justify-center bg-opacity-30 ${
-        dragActive ? "bg-blue-100" : "bg-white"
+      className={`w-full h-full flex flex-col items-center justify-center ${
+        dragActive ? "bg-blue-100/30" : "bg-white/30"
       }`}
     >
       <input
@@ -56,7 +56,7 @@ export const BackgroundUploader = ({ setUrl }: Props) => {
       <label
         tabIndex={0}
         htmlFor="backgroundInput"
-        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

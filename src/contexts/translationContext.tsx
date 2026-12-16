@@ -2,8 +2,8 @@ import {
   createContext,
   useContext,
   useState,
-  Dispatch,
-  SetStateAction,
+  type Dispatch,
+  type SetStateAction,
 } from "react";
 
 // Context type definition
