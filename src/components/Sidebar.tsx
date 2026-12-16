@@ -1,9 +1,9 @@
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
-import { PipetteIcon } from "lucide-react";
+import { PaletteIcon, PipetteIcon } from "lucide-react";
+import { hexToHsl, hslToHex } from "@/lib/color";
 import { cn } from "@/lib/utils";
 import { BackgroundUploader } from "./BackgroundUploader";
 import type { ShadowSide } from "./Canvas";
-import { HslColorPicker } from "./HslColorPicker";
 import { TooltipButton } from "./TooltipButton";
 import { Separator } from "./ui/separator";
 import { SliderDemo } from "./ui/slider";
@@ -122,6 +122,12 @@ export function Sidebar({
   const isBackground = (value: [number, number, number] | null) =>
     !backgroundUrl &&
     (value === null ? backgroundColor === null : isSameColor(backgroundColor, value));
+  // Any color that is not one of the preset swatches came from the color input.
+  const isCustomBackground =
+    !backgroundUrl &&
+    backgroundColor !== null &&
+    !isSameColor(backgroundColor, LIGHT_BACKGROUND) &&
+    !isSameColor(backgroundColor, DARK_BACKGROUND);
 
   return (
     <section className="landscape:w-48 portrait:w-[80vw] portrait:max-w-[80vh] flex landscape:flex-col gap-3">
@@ -278,18 +284,35 @@ export function Sidebar({
                   setBackgroundUrl(null);
                 }}
               ></button>
+              {/* An invisible native color input over the swatch opens the
+                  browser's color picker; the swatch shows the picked color. */}
+              <label
+                className={cn(
+                  "relative flex items-center justify-center rounded-md bg-neutral-50 text-muted-foreground has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring",
+                  buttonClass,
+                  isCustomBackground && selectedClass,
+                )}
+                style={
+                  isCustomBackground && backgroundColor
+                    ? { backgroundColor: hslToHex(backgroundColor) }
+                    : undefined
+                }
+              >
+                {!isCustomBackground && <PaletteIcon className="size-3.5" />}
+                <input
+                  type="color"
+                  aria-label="Custom background color"
+                  className="absolute inset-0 size-full cursor-pointer opacity-0"
+                  value={backgroundColor ? hslToHex(backgroundColor) : "#808080"}
+                  onChange={(event) => {
+                    setBackgroundColor(hexToHsl(event.target.value));
+                    setBackgroundUrl(null);
+                  }}
+                />
+              </label>
             </div>
           </div>
         </div>
-        <HslColorPicker
-          hue={backgroundColor?.[0] ?? 0}
-          saturation={backgroundColor?.[1] ?? 50}
-          lightness={backgroundColor?.[2] ?? 50}
-          onColorChange={([h, s, l]) => {
-            setBackgroundColor([h, s, l]);
-            setBackgroundUrl(null);
-          }}
-        ></HslColorPicker>
         <Separator className="h-px bg-border"></Separator>
         <button
           type="button"

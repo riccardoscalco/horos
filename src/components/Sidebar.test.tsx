@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Sidebar } from "./Sidebar";
@@ -44,12 +44,12 @@ describe("Sidebar", () => {
     ).toBeTruthy();
   });
 
-  it("puts the grain switch after the color sliders and before the image upload", () => {
+  it("puts the grain switch after the color swatches and before the image upload", () => {
     renderSidebar();
     const grain = screen.getByRole("switch", { name: "Grain" });
 
     expect(
-      screen.getByRole("slider", { name: "Lightness" }).compareDocumentPosition(grain),
+      screen.getByLabelText("Custom background color").compareDocumentPosition(grain),
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(
       grain.compareDocumentPosition(screen.getByLabelText("Upload background image")),
@@ -256,6 +256,36 @@ describe("Sidebar", () => {
       ).toHaveAttribute("aria-pressed", "false");
     });
 
+    it("sets the picked color as background when the custom color changes", () => {
+      const { setBackgroundColor, setBackgroundUrl } = renderSidebar();
+
+      fireEvent.input(screen.getByLabelText("Custom background color"), {
+        target: { value: "#ff0000" },
+      });
+
+      expect(setBackgroundColor).toHaveBeenCalledWith([0, 100, 50]);
+      expect(setBackgroundUrl).toHaveBeenCalledWith(null);
+    });
+
+    it("shows a custom background color in its swatch", () => {
+      renderSidebar({ backgroundColor: [0, 100, 50] });
+      const input = screen.getByLabelText("Custom background color");
+
+      expect(input).toHaveValue("#ff0000");
+      expect(input.parentElement).toHaveStyle({ backgroundColor: "#ff0000" });
+      expect(
+        screen.getByRole("button", { name: "Dark background" }),
+      ).toHaveAttribute("aria-pressed", "false");
+    });
+
+    it("leaves the custom swatch empty when a preset is chosen", () => {
+      renderSidebar({ backgroundColor: [240, 0, 45] });
+
+      expect(
+        screen.getByLabelText("Custom background color").parentElement,
+      ).not.toHaveStyle({ backgroundColor: "#737373" });
+    });
+
     it("marks no background swatch as selected when a background image is set", () => {
       renderSidebar({
         backgroundColor: [240, 0, 45],
@@ -275,16 +305,6 @@ describe("Sidebar", () => {
       await userEvent.click(grain);
 
       expect(setBackgroundNoise).toHaveBeenCalledWith(true);
-    });
-
-    it("sets a custom background color when the hue slider moves", async () => {
-      const { setBackgroundColor, setBackgroundUrl } = renderSidebar();
-
-      screen.getByRole("slider", { name: "Hue" }).focus();
-      await userEvent.keyboard("{ArrowRight}");
-
-      expect(setBackgroundColor).toHaveBeenCalledWith([1, 50, 50]);
-      expect(setBackgroundUrl).toHaveBeenCalledWith(null);
     });
 
     it("sets a background image when one is uploaded", async () => {
