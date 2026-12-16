@@ -46,4 +46,22 @@ describe("Controls", () => {
 
     expect(setUrl).toHaveBeenCalledWith(null);
   });
+
+  it("names a button in a tooltip when the pointer rests on it", async () => {
+    renderControls();
+
+    await userEvent.hover(screen.getByRole("button", { name: "Center image" }));
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Center image",
+    );
+  });
+
+  it("names a button in a tooltip when it gets keyboard focus", async () => {
+    renderControls();
+
+    await userEvent.tab();
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Zoom in");
+  });
 });

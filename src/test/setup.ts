@@ -8,6 +8,14 @@ globalThis.ResizeObserver ??= class {
   unobserve() {}
   disconnect() {}
 };
+// jsdom does not implement matchMedia, used to pick the tooltip side.
+window.matchMedia ??= (query: string) =>
+  ({
+    matches: false,
+    media: query,
+    addEventListener() {},
+    removeEventListener() {},
+  }) as unknown as MediaQueryList;
 // Vitest's own createObjectURL cannot read jsdom Blobs, so always replace it.
 URL.createObjectURL = () => "blob:test-image";
 
