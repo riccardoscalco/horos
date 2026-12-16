@@ -67,7 +67,7 @@ describe("App", () => {
     expect(container.querySelector("canvas")).not.toBeInTheDocument();
 
     await userEvent.click(
-      screen.getByRole("button", { name: "Toggle eyedropper" }),
+      screen.getByRole("button", { name: "Pick color from image" }),
     );
 
     expect(container.querySelector("canvas")).toBeInTheDocument();

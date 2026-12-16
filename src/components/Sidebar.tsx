@@ -1,8 +1,8 @@
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
-import { Dice5Icon, PipetteIcon } from "lucide-react";
+import { PipetteIcon, SprayCanIcon } from "lucide-react";
 import { BackgroundUploader } from "./BackgroundUploader";
 import { HslColorPicker } from "./HslColorPicker";
-import { Button } from "./ui/button";
+import { TooltipButton } from "./TooltipButton";
 import { Separator } from "./ui/separator";
 import { SliderDemo } from "./ui/slider";
 
@@ -74,15 +74,16 @@ export function Sidebar({
               onClick={() => setColor([255, 255, 255])}
             ></button>
           </div>
-          <Button
-            size="icon"
-            variant="secondary"
-            className="rounded-full"
-            aria-label="Toggle eyedropper"
+          <TooltipButton
+            label={
+              isEyeDropperActive ? "Stop picking color" : "Pick color from image"
+            }
+            side="bottom"
+            active={isEyeDropperActive}
             onClick={() => activateEyeDropper(!isEyeDropperActive)}
           >
             <PipetteIcon />
-          </Button>
+          </TooltipButton>
         </div>
         <Separator className="h-px bg-gray-400 opacity-35"></Separator>
         <div className="flex flex-wrap items-center gap-2">
@@ -234,15 +235,14 @@ export function Sidebar({
               }}
             ></button>
           </div>
-          <Button
-            size="icon"
-            variant="secondary"
-            className="rounded-full"
-            aria-label="Toggle background noise"
+          <TooltipButton
+            label={backgroundNoise ? "Remove grain texture" : "Add grain texture"}
+            side="bottom"
+            active={backgroundNoise}
             onClick={() => setBackgroundNoise(!backgroundNoise)}
           >
-            <Dice5Icon />
-          </Button>
+            <SprayCanIcon />
+          </TooltipButton>
         </div>
         <Separator className="h-px bg-gray-400 opacity-35"></Separator>
         <HslColorPicker

@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Sidebar } from "./Sidebar";
 
-function renderSidebar() {
+function renderSidebar(overrides = {}) {
   const props = {
     setColor: vi.fn(),
     backgroundColor: null,
@@ -14,6 +14,7 @@ function renderSidebar() {
     activateEyeDropper: vi.fn(),
     isEyeDropperActive: false,
     setBackgroundUrl: vi.fn(),
+    ...overrides,
   };
   render(<Sidebar {...props} />);
   return props;
@@ -25,6 +26,48 @@ describe("Sidebar", () => {
 
     expect(screen.getByRole("region", { name: "Frame" })).toBeTruthy();
     expect(screen.getByRole("region", { name: "Background" })).toBeTruthy();
+  });
+
+  it("names the eyedropper in a tooltip when the pointer rests on it", async () => {
+    renderSidebar();
+
+    await userEvent.hover(
+      screen.getByRole("button", { name: "Pick color from image" }),
+    );
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Pick color from image",
+    );
+  });
+
+  it("names the grain button in a tooltip when the pointer rests on it", async () => {
+    renderSidebar();
+
+    await userEvent.hover(screen.getByRole("button", { name: "Add grain texture" }));
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "Add grain texture",
+    );
+  });
+
+  it("offers to stop picking color while the eyedropper is on", async () => {
+    const { activateEyeDropper } = renderSidebar({ isEyeDropperActive: true });
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Stop picking color" }),
+    );
+
+    expect(activateEyeDropper).toHaveBeenCalledWith(false);
+  });
+
+  it("offers to remove the grain texture while it is on", async () => {
+    const { setBackgroundNoise } = renderSidebar({ backgroundNoise: true });
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Remove grain texture" }),
+    );
+
+    expect(setBackgroundNoise).toHaveBeenCalledWith(false);
   });
 
   describe("frame", () => {
@@ -67,7 +110,7 @@ describe("Sidebar", () => {
       const { activateEyeDropper } = renderSidebar();
 
       await userEvent.click(
-        screen.getByRole("button", { name: "Toggle eyedropper" }),
+        screen.getByRole("button", { name: "Pick color from image" }),
       );
 
       expect(activateEyeDropper).toHaveBeenCalledWith(true);
@@ -112,7 +155,7 @@ describe("Sidebar", () => {
       const { setBackgroundNoise } = renderSidebar();
 
       await userEvent.click(
-        screen.getByRole("button", { name: "Toggle background noise" }),
+        screen.getByRole("button", { name: "Add grain texture" }),
       );
 
       expect(setBackgroundNoise).toHaveBeenCalledWith(true);
