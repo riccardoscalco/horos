@@ -10,7 +10,7 @@ interface Props {
 }
 
 const thumbStyle =
-  "block size-3 rounded-full bg-background border border-input hover:bg-muted focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
+  "block size-4 rounded-full bg-background border border-input hover:bg-muted focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
 
 // The slider's name and current value, written above its track. Hidden from
 // screen readers, which already get both from the slider itself.
@@ -23,7 +23,7 @@ export const SliderLabel = ({
 }) => (
   <div
     aria-hidden="true"
-    className="flex justify-between text-[11px] text-muted-foreground"
+    className="flex justify-between text-xs text-muted-foreground"
   >
     <span>{label}</span>
     <span className="tabular-nums">{value}</span>

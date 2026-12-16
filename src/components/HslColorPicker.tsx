@@ -26,7 +26,7 @@ export const HslColorPicker = ({
   );
 
   const thumbStyle =
-    "block size-3 rounded-full bg-background border border-input hover:bg-muted focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
+    "block size-4 rounded-full bg-background border border-input hover:bg-muted focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
 
   return (
     <form>

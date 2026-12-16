@@ -49,7 +49,7 @@ const panelClass =
 const textureButtonClass =
   "rounded-full w-6 h-6 bg-cover bg-center focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
 
-const headingClass = "text-[11px] font-normal uppercase tracking-wider text-muted-foreground";
+const headingClass = "text-xs font-normal uppercase tracking-wider text-muted-foreground";
 
 const buttonClass =
   "w-5 h-5 border border-input focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
