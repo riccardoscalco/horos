@@ -1,0 +1,135 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { Sidebar } from "./Sidebar";
+
+function renderSidebar() {
+  const props = {
+    setColor: vi.fn(),
+    backgroundColor: null,
+    setBackgroundColor: vi.fn(),
+    backgroundNoise: false,
+    setBackgroundNoise: vi.fn(),
+    setFrameWidth: vi.fn(),
+    activateEyeDropper: vi.fn(),
+    isEyeDropperActive: false,
+    setBackgroundUrl: vi.fn(),
+  };
+  render(<Sidebar {...props} />);
+  return props;
+}
+
+describe("Sidebar", () => {
+  describe("frame", () => {
+    it("widens the frame by one step when the width slider moves right", async () => {
+      const { setFrameWidth } = renderSidebar();
+
+      screen.getByRole("slider", { name: "Frame width" }).focus();
+      await userEvent.keyboard("{ArrowRight}");
+
+      expect(setFrameWidth).toHaveBeenCalledWith(35);
+    });
+
+    it("sets a black frame when the black swatch is clicked", async () => {
+      const { setColor } = renderSidebar();
+
+      await userEvent.click(screen.getByRole("button", { name: "Black frame" }));
+
+      expect(setColor).toHaveBeenCalledWith([0, 0, 0]);
+    });
+
+    it("sets a white frame when the white swatch is clicked", async () => {
+      const { setColor } = renderSidebar();
+
+      await userEvent.click(screen.getByRole("button", { name: "White frame" }));
+
+      expect(setColor).toHaveBeenCalledWith([255, 255, 255]);
+    });
+
+    it("sets a wood texture when a texture swatch is clicked", async () => {
+      const { setColor } = renderSidebar();
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Texture wood8" }),
+      );
+
+      expect(setColor).toHaveBeenCalledWith("wood8");
+    });
+
+    it("turns on the eyedropper when the pipette button is clicked", async () => {
+      const { activateEyeDropper } = renderSidebar();
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Toggle eyedropper" }),
+      );
+
+      expect(activateEyeDropper).toHaveBeenCalledWith(true);
+    });
+  });
+
+  describe("background", () => {
+    it("removes background color and image when Transparent background is clicked", async () => {
+      const { setBackgroundColor, setBackgroundUrl } = renderSidebar();
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Transparent background" }),
+      );
+
+      expect(setBackgroundColor).toHaveBeenCalledWith(null);
+      expect(setBackgroundUrl).toHaveBeenCalledWith(null);
+    });
+
+    it("sets a light gray background when Light background is clicked", async () => {
+      const { setBackgroundColor, setBackgroundUrl } = renderSidebar();
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Light background" }),
+      );
+
+      expect(setBackgroundColor).toHaveBeenCalledWith([240, 0, 98]);
+      expect(setBackgroundUrl).toHaveBeenCalledWith(null);
+    });
+
+    it("sets a dark gray background when Dark background is clicked", async () => {
+      const { setBackgroundColor, setBackgroundUrl } = renderSidebar();
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Dark background" }),
+      );
+
+      expect(setBackgroundColor).toHaveBeenCalledWith([240, 0, 45]);
+      expect(setBackgroundUrl).toHaveBeenCalledWith(null);
+    });
+
+    it("turns on background noise when the dice button is clicked", async () => {
+      const { setBackgroundNoise } = renderSidebar();
+
+      await userEvent.click(
+        screen.getByRole("button", { name: "Toggle background noise" }),
+      );
+
+      expect(setBackgroundNoise).toHaveBeenCalledWith(true);
+    });
+
+    it("sets a custom background color when the hue slider moves", async () => {
+      const { setBackgroundColor, setBackgroundUrl } = renderSidebar();
+
+      screen.getByRole("slider", { name: "Hue" }).focus();
+      await userEvent.keyboard("{ArrowRight}");
+
+      expect(setBackgroundColor).toHaveBeenCalledWith([1, 50, 50]);
+      expect(setBackgroundUrl).toHaveBeenCalledWith(null);
+    });
+
+    it("sets a background image when one is uploaded", async () => {
+      const { setBackgroundUrl } = renderSidebar();
+
+      await userEvent.upload(
+        screen.getByLabelText("Upload background image"),
+        new File(["pixels"], "wall.jpg", { type: "image/jpeg" }),
+      );
+
+      expect(setBackgroundUrl).toHaveBeenCalledWith("blob:test-image");
+    });
+  });
+});

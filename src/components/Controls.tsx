@@ -20,6 +20,7 @@ export function Controls({
         size="icon"
         variant="secondary"
         className="rounded-full"
+        aria-label="Zoom in"
         onClick={() => setScale(scale + 0.1)}
       >
         <ZoomInIcon></ZoomInIcon>
@@ -28,6 +29,7 @@ export function Controls({
         size="icon"
         variant="secondary"
         className="rounded-full"
+        aria-label="Zoom out"
         onClick={() => setScale(scale - 0.1)}
       >
         <ZoomOutIcon></ZoomOutIcon>
@@ -37,6 +39,7 @@ export function Controls({
         size="icon"
         variant="secondary"
         className="rounded-full"
+        aria-label="Center image"
         onClick={() => setTranslate({ x: 0, y: 0 })}
       >
         <MarginIcon strokeWidth={0.3} stroke={"black"} />
@@ -46,6 +49,7 @@ export function Controls({
         size="icon"
         variant="secondary"
         className="rounded-full"
+        aria-label="Remove image"
         onClick={() => setUrl(null)}
       >
         <Trash2Icon />

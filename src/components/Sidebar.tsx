@@ -47,6 +47,7 @@ export function Sidebar({
           min={10}
           max={70}
           step={5}
+          label="Frame width"
           onValueChange={([value]) => {
             setFrameWidth(value);
           }}
@@ -56,10 +57,12 @@ export function Sidebar({
           <div className="flex items-center gap-2">
             <button
               className={`bg-black rounded-full ${buttonClass}`}
+              aria-label="Black frame"
               onClick={() => setColor([0, 0, 0])}
             ></button>
             <button
               className={`bg-white rounded-full ${buttonClass}`}
+              aria-label="White frame"
               onClick={() => setColor([255, 255, 255])}
             ></button>
           </div>
@@ -67,6 +70,7 @@ export function Sidebar({
             size="icon"
             variant="secondary"
             className="rounded-full"
+            aria-label="Toggle eyedropper"
             onClick={() => activateEyeDropper(!isEyeDropperActive)}
           >
             <PipetteIcon />
@@ -76,6 +80,7 @@ export function Sidebar({
         <div className="flex flex-wrap items-center gap-2">
           <button
             className={textureButtonClass}
+            aria-label="Texture wood4"
             style={{
               backgroundImage: "url('/assets/textures/wood4-small.png')",
             }}
@@ -85,6 +90,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood8"
             style={{
               backgroundImage: "url('/assets/textures/wood8-small.png')",
             }}
@@ -94,6 +100,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood12"
             style={{
               backgroundImage: "url('/assets/textures/wood12-small.png')",
             }}
@@ -103,6 +110,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood241"
             style={{
               backgroundImage: "url('/assets/textures/wood241-small.png')",
             }}
@@ -112,6 +120,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood251"
             style={{
               backgroundImage: "url('/assets/textures/wood251-small.png')",
             }}
@@ -121,6 +130,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood261"
             style={{
               backgroundImage: "url('/assets/textures/wood261-small.png')",
             }}
@@ -130,6 +140,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood271"
             style={{
               backgroundImage: "url('/assets/textures/wood271-small.png')",
             }}
@@ -139,6 +150,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood281"
             style={{
               backgroundImage: "url('/assets/textures/wood281-small.png')",
             }}
@@ -148,6 +160,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood291"
             style={{
               backgroundImage: "url('/assets/textures/wood291-small.png')",
             }}
@@ -157,6 +170,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood301"
             style={{
               backgroundImage: "url('/assets/textures/wood301-small.png')",
             }}
@@ -166,6 +180,7 @@ export function Sidebar({
           ></button>
           <button
             className={textureButtonClass}
+            aria-label="Texture wood311"
             style={{
               backgroundImage: "url('/assets/textures/wood311-small.png')",
             }}
@@ -180,6 +195,7 @@ export function Sidebar({
           <div className="flex items-center gap-2">
             <button
               className={`rounded overflow-clip ${buttonClass}`}
+              aria-label="Transparent background"
               onClick={() => {
                 setBackgroundColor(null);
                 setBackgroundUrl(null);
@@ -189,6 +205,7 @@ export function Sidebar({
             </button>
             <button
               className={`rounded bg-neutral-50 ${buttonClass}`}
+              aria-label="Light background"
               onClick={() => {
                 setBackgroundColor([240, 0, 98]);
                 setBackgroundUrl(null);
@@ -196,6 +213,7 @@ export function Sidebar({
             ></button>
             <button
               className={`rounded bg-neutral-500 ${buttonClass}`}
+              aria-label="Dark background"
               onClick={() => {
                 setBackgroundColor([240, 0, 45]);
                 setBackgroundUrl(null);
@@ -206,6 +224,7 @@ export function Sidebar({
             size="icon"
             variant="secondary"
             className="rounded-full"
+            aria-label="Toggle background noise"
             onClick={() => setBackgroundNoise(!backgroundNoise)}
           >
             <Dice5Icon />

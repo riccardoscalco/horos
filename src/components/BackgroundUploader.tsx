@@ -51,6 +51,7 @@ export const BackgroundUploader = ({ setUrl }: Props) => {
         onChange={handleFileChange}
         className="hidden"
         id="backgroundInput"
+        aria-label="Upload background image"
         accept="image/*" // Ensure only images can be selected
       />
       <label
@@ -60,7 +61,7 @@ export const BackgroundUploader = ({ setUrl }: Props) => {
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            document.getElementById("fileInput")?.click();
+            document.getElementById("backgroundInput")?.click();
           }
         }}
       >

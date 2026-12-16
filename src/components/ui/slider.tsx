@@ -5,6 +5,7 @@ interface Props {
   min: number;
   max: number;
   step: number;
+  label: string;
   onValueChange: (value: [number]) => void;
 }
 
@@ -16,6 +17,7 @@ export const SliderDemo = ({
   min,
   max,
   step,
+  label,
   onValueChange,
 }: Props) => (
   <form>
@@ -30,7 +32,7 @@ export const SliderDemo = ({
       <Slider.Track className="relative h-[3px] grow rounded-full bg-gray-700">
         <Slider.Range className="absolute h-full rounded-full bg-white" />
       </Slider.Track>
-      <Slider.Thumb className={thumbStyle} aria-label="Volume" />
+      <Slider.Thumb className={thumbStyle} aria-label={label} />
     </Slider.Root>
   </form>
 );
