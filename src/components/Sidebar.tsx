@@ -103,6 +103,7 @@ export function Sidebar({
               className={cn(
                 "bg-black rounded-full",
                 buttonClass,
+                "w-6 h-6",
                 "border-black",
                 isSameColor(color, [0, 0, 0]) && selectedClass,
               )}
@@ -114,6 +115,7 @@ export function Sidebar({
               className={cn(
                 "bg-white rounded-full",
                 buttonClass,
+                "w-6 h-6",
                 isSameColor(color, [255, 255, 255]) && selectedClass,
               )}
               aria-label="White frame"
