@@ -339,7 +339,7 @@ export function Sidebar({
         </button>
         */}
         <Separator className="h-px bg-border"></Separator>
-        <div className="mt-2 w-full h-20 bg-muted rounded-lg flex items-center justify-center overflow-hidden">
+        <div className="mt-2 w-full h-[70px] bg-muted rounded-lg flex items-center justify-center overflow-hidden">
           <BackgroundUploader setUrl={setBackgroundUrl}></BackgroundUploader>
         </div>
       </section>

@@ -9,7 +9,7 @@ describe("BackgroundUploader", () => {
     render(<BackgroundUploader setUrl={setUrl} />);
 
     await userEvent.upload(
-      screen.getByLabelText("Upload background image"),
+      screen.getByLabelText("Choose background image"),
       new File(["pixels"], "wall.jpg", { type: "image/jpeg" }),
     );
 
@@ -18,7 +18,7 @@ describe("BackgroundUploader", () => {
 
   it("opens the background file picker when Enter is pressed on the upload icon", async () => {
     const { container } = render(<BackgroundUploader setUrl={vi.fn()} />);
-    const input = screen.getByLabelText("Upload background image");
+    const input = screen.getByLabelText("Choose background image");
     const openPicker = vi.spyOn(input, "click");
 
     (container.querySelector("label") as HTMLLabelElement).focus();

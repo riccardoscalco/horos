@@ -52,7 +52,7 @@ describe("Sidebar", () => {
       screen.getByLabelText("Custom background color").compareDocumentPosition(grain),
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(
-      grain.compareDocumentPosition(screen.getByLabelText("Upload background image")),
+      grain.compareDocumentPosition(screen.getByLabelText("Choose background image")),
     ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
@@ -311,7 +311,7 @@ describe("Sidebar", () => {
       const { setBackgroundUrl } = renderSidebar();
 
       await userEvent.upload(
-        screen.getByLabelText("Upload background image"),
+        screen.getByLabelText("Choose background image"),
         new File(["pixels"], "wall.jpg", { type: "image/jpeg" }),
       );
 
