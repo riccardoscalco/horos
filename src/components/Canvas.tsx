@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo, forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
 interface Props {
   url: string;
@@ -104,7 +105,9 @@ export const Canvas = forwardRef<HTMLElement, Props>(
     };
 
     const handleMouseDown = (e: React.MouseEvent<SVGSVGElement>) => {
-      e.preventDefault();
+      // No preventDefault: the click must focus the canvas, so that the arrow
+      // keys move the image too. select-none keeps the drag from selecting,
+      // and onDragStart keeps the browser from dragging the image itself.
       startPanning(e.clientX, e.clientY);
     };
 
@@ -221,6 +224,7 @@ export const Canvas = forwardRef<HTMLElement, Props>(
               height={containerSize.height}
               viewBox={`0 0 ${viewBox.width} ${viewBox.height}`}
               onMouseDown={handleMouseDown}
+              onDragStart={(e) => e.preventDefault()}
               onMouseMove={handleMouseMove}
               onMouseUp={handleMouseUp}
               onMouseLeave={handleMouseUp}
@@ -230,13 +234,11 @@ export const Canvas = forwardRef<HTMLElement, Props>(
               onTouchCancel={handleTouchEnd}
               // A hand says the image can be dragged, except while the eye
               // dropper hides the pointer to show its magnifier.
-              className={
-                isEyeDropperActive
-                  ? undefined
-                  : isPanning
-                    ? "cursor-grabbing"
-                    : "cursor-grab"
-              }
+              className={cn(
+                "select-none",
+                !isEyeDropperActive &&
+                  (isPanning ? "cursor-grabbing" : "cursor-grab"),
+              )}
               style={{ borderWidth: 0 }}
             >
               <defs>

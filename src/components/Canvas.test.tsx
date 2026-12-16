@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Canvas } from "./Canvas";
 
@@ -147,6 +148,29 @@ describe("Canvas", () => {
         name: "Artwork. Use the arrow keys to move it",
       }),
     ).toHaveAttribute("tabindex", "0");
+  });
+
+  it("takes keyboard focus when the image is clicked", async () => {
+    const { container } = renderCanvas();
+    loadArtwork();
+    const svg = container.querySelector("svg") as SVGSVGElement;
+
+    await userEvent.click(svg);
+
+    expect(
+      screen.getByRole("group", {
+        name: "Artwork. Use the arrow keys to move it",
+      }),
+    ).toHaveFocus();
+  });
+
+  it("keeps the browser from dragging the image away", () => {
+    const { container } = renderCanvas();
+    loadArtwork();
+    const svg = container.querySelector("svg") as SVGSVGElement;
+
+    // fireEvent returns false when the event's default was prevented.
+    expect(fireEvent.dragStart(svg)).toBe(false);
   });
 
   it("moves the image by 10 pixels when an arrow key is pressed", () => {
