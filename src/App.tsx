@@ -69,6 +69,7 @@ function App() {
           setBackgroundColor={setBackgroundColor}
           backgroundNoise={backgroundNoise}
           setBackgroundNoise={setBackgroundNoise}
+          frameWidth={frameWidth}
           setFrameWidth={setFrameWidth}
           isEyeDropperActive={isEyeDropperActive}
           activateEyeDropper={activateEyeDropper}

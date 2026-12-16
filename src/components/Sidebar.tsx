@@ -19,6 +19,7 @@ interface Props {
   >;
   backgroundNoise: boolean;
   setBackgroundNoise: React.Dispatch<React.SetStateAction<boolean>>;
+  frameWidth: number;
   setFrameWidth: React.Dispatch<React.SetStateAction<number>>;
   activateEyeDropper: React.Dispatch<React.SetStateAction<boolean>>;
   isEyeDropperActive: boolean;
@@ -68,6 +69,7 @@ export function Sidebar({
   setBackgroundColor,
   setBackgroundNoise,
   backgroundNoise,
+  frameWidth,
   setFrameWidth,
   activateEyeDropper,
   isEyeDropperActive,
@@ -85,7 +87,7 @@ export function Sidebar({
           Frame
         </h2>
         <SliderDemo
-          defaultValue={30}
+          value={frameWidth}
           min={10}
           max={70}
           step={5}

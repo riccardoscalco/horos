@@ -1,5 +1,6 @@
 import * as Slider from "@radix-ui/react-slider";
 import { useMemo } from "react";
+import { SliderLabel } from "./ui/slider";
 
 type Prop = {
   hue: number;
@@ -30,6 +31,7 @@ export const HslColorPicker = ({
   return (
     <form>
       {/* Hue Slider */}
+      <SliderLabel label="Hue" value={`${hue}°`} />
       <Slider.Root
         className="relative flex h-5 w-full touch-none select-none items-center"
         value={[hue]}
@@ -48,6 +50,7 @@ export const HslColorPicker = ({
       </Slider.Root>
 
       {/* Saturation Slider */}
+      <SliderLabel label="Saturation" value={`${saturation}%`} />
       <Slider.Root
         className="relative flex h-5 w-full touch-none select-none items-center"
         value={[saturation]}
@@ -64,6 +67,7 @@ export const HslColorPicker = ({
       </Slider.Root>
 
       {/* Lightness Slider */}
+      <SliderLabel label="Lightness" value={`${lightness}%`} />
       <Slider.Root
         className="relative flex h-5 w-full touch-none select-none items-center"
         value={[lightness]}

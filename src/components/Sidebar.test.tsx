@@ -12,6 +12,7 @@ function renderSidebar(overrides = {}) {
     setBackgroundColor: vi.fn(),
     backgroundNoise: false,
     setBackgroundNoise: vi.fn(),
+    frameWidth: 30,
     setFrameWidth: vi.fn(),
     activateEyeDropper: vi.fn(),
     isEyeDropperActive: false,

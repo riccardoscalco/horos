@@ -34,6 +34,23 @@ describe("HslColorPicker", () => {
     );
   });
 
+  it("writes each slider's name and value above it", () => {
+    render(
+      <HslColorPicker
+        hue={210}
+        saturation={40}
+        lightness={60}
+        onColorChange={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText("Hue").nextSibling).toHaveTextContent("210°");
+    expect(screen.getByText("Saturation").nextSibling).toHaveTextContent(
+      "40%",
+    );
+    expect(screen.getByText("Lightness").nextSibling).toHaveTextContent("60%");
+  });
+
   it("reports the new hue when the hue slider moves", async () => {
     const onColorChange = renderPicker();
 
