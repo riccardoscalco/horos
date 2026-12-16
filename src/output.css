@@ -107,7 +107,7 @@
 }
 
 /*
-! tailwindcss v3.4.15 | MIT License | https://tailwindcss.com
+! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com
 */
 
 /*
@@ -693,16 +693,8 @@ body {
   height: 100%;
 }
 
-.h-\[80vh\] {
-  height: 80vh;
-}
-
 .max-h-\[80vh\] {
   max-height: 80vh;
-}
-
-.w-48 {
-  width: 12rem;
 }
 
 .w-5 {
@@ -734,24 +726,8 @@ body {
   width: 100%;
 }
 
-.w-32 {
-  width: 8rem;
-}
-
-.w-64 {
-  width: 16rem;
-}
-
-.min-w-48 {
-  min-width: 12rem;
-}
-
 .max-w-\[80vh\] {
   max-width: 80vh;
-}
-
-.max-w-\[80vw\] {
-  max-width: 80vw;
 }
 
 .shrink-0 {
@@ -1210,49 +1186,21 @@ body,
   opacity: 0.5;
 }
 
-@media (min-width: 640px) {
-  .sm\:w-40 {
-    width: 10rem;
-  }
-
-  .sm\:w-44 {
-    width: 11rem;
-  }
-
-  .sm\:w-48 {
-    width: 12rem;
-  }
-}
-
 @media (orientation: portrait) {
   .portrait\:h-full {
     height: 100%;
-  }
-
-  .portrait\:w-\[1px\] {
-    width: 1px;
   }
 
   .portrait\:w-48 {
     width: 12rem;
   }
 
-  .portrait\:w-44 {
-    width: 11rem;
-  }
-
-  .portrait\:max-w-48 {
-    max-width: 12rem;
+  .portrait\:w-\[1px\] {
+    width: 1px;
   }
 
   .portrait\:flex-col {
     flex-direction: column;
-  }
-
-  @media (min-width: 640px) {
-    .portrait\:sm\:w-40 {
-      width: 10rem;
-    }
   }
 }
 
