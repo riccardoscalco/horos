@@ -19,6 +19,21 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows the app name and links to the source code", () => {
+    render(<App />);
+
+    expect(screen.getByText("AddaFrame")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Source code on GitHub" }),
+    ).toHaveAttribute("href", "https://github.com/riccardoscalco/horos");
+  });
+
+  it("shows the app version", () => {
+    render(<App />);
+
+    expect(screen.getByText("v1.0.0")).toBeInTheDocument();
+  });
+
   it("shows the artwork and the download button after an image is uploaded", async () => {
     render(<App />);
 
