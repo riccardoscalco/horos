@@ -6,6 +6,10 @@ Try it at [addaframe.vercel.app](https://addaframe.vercel.app).
 
 ![Screenshot of the horos app: a black-and-white photo inside a black frame, with frame, color and background controls on the left](public/assets/app.jpg)
 
+### Privacy
+
+Your images never leave your device. The app frames them and builds the PNG right in your browser, without sending them anywhere, and it has no analytics or tracking. Like any website, the host ([Vercel](https://vercel.com)) only sees the request for the page itself. The code is all here, so you can check it yourself.
+
 ### Why the name horos?
 
 *Horos* (ὅρος) is one of the ancient Greek words for "boundary". It meant the border between two lands, and also the stone set in the ground to mark that border. By extension, it came to mean whatever defines something: the criterion or rule that separates one thing from another and gives it a shape. In Greek and Latin thought, setting a limit is what brings order out of chaos. A boundary marks a difference, but it is also a threshold that can be crossed.

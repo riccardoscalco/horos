@@ -14,6 +14,14 @@ describe("FileUploader", () => {
     ).toBeInTheDocument();
   });
 
+  it("says that images never leave the device", () => {
+    render(<FileUploader setUrl={vi.fn()} />);
+
+    expect(
+      screen.getByText("Your images never leave your device"),
+    ).toBeInTheDocument();
+  });
+
   it("sets the image URL when a file is chosen", async () => {
     const setUrl = vi.fn();
     render(<FileUploader setUrl={setUrl} />);

@@ -1,5 +1,5 @@
 import { GitHubLogoIcon } from "@radix-ui/react-icons";
-import { ImageIcon } from "lucide-react";
+import { ImageIcon, LockIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { version } from "../package.json";
 import { Canvas, type ShadowSide } from "./components/Canvas";
@@ -7,6 +7,12 @@ import { Controls } from "./components/Controls";
 import { EyeDropper } from "./components/EyeDropper";
 import { FileUploader } from "./components/FileUploader";
 import { Sidebar } from "./components/Sidebar";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./components/ui/tooltip";
 
 function App() {
   const [url, setUrl] = useState<string | null>(null);
@@ -40,6 +46,24 @@ function App() {
               <span className="font-medium">AddaFrame</span>
             </div>
             <div className="flex items-center gap-3">
+              <TooltipProvider delayDuration={300}>
+                <Tooltip>
+                  <TooltipTrigger asChild>
+                    <span
+                      tabIndex={0}
+                      className="flex items-center gap-1 cursor-default hover:text-foreground transition-colors rounded-sm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <LockIcon className="size-3" aria-hidden="true" />
+                      Private by design
+                    </span>
+                  </TooltipTrigger>
+                  <TooltipContent side="bottom" className="max-w-56">
+                    Your images are framed right here in your browser and are
+                    never uploaded. The code is open source: check it yourself.
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+              <span aria-hidden="true" className="h-3 w-px bg-border" />
               <span className="tabular-nums">v{version}</span>
               <span aria-hidden="true" className="h-3 w-px bg-border" />
               <a

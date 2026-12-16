@@ -1,5 +1,5 @@
 import { type DragEvent, type ChangeEvent, useState } from "react";
-import { ImageUpIcon } from "lucide-react";
+import { ImageUpIcon, LockIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { buttonVariants } from "./ui/button";
 
@@ -79,6 +79,10 @@ export const FileUploader = ({ setUrl }: Props) => {
       >
         Choose a file
       </label>
+      <p className="pointer-events-none flex items-center gap-1.5 text-xs text-muted-foreground">
+        <LockIcon className="size-3" aria-hidden="true" />
+        Your images never leave your device
+      </p>
     </div>
   );
 };

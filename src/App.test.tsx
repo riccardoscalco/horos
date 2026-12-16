@@ -45,6 +45,16 @@ describe("App", () => {
     expect(screen.getByText("v1.0.0")).toBeInTheDocument();
   });
 
+  it("explains that images stay private when the note is focused", async () => {
+    render(<App />);
+
+    await userEvent.tab();
+
+    expect(await screen.findByRole("tooltip")).toHaveTextContent(
+      "never uploaded",
+    );
+  });
+
   it("shows the artwork and the download button after an image is uploaded", async () => {
     render(<App />);
 
