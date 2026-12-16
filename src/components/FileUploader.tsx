@@ -42,7 +42,7 @@ export const FileUploader = ({ setUrl }: Props) => {
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={`w-full h-full flex flex-col items-center justify-center ${
-        dragActive ? "bg-blue-100/30" : "bg-white/30"
+        dragActive ? "bg-ring/10" : "bg-background/30"
       }`}
     >
       <p>Drag a file here or click to choose one.</p>
@@ -56,7 +56,7 @@ export const FileUploader = ({ setUrl }: Props) => {
       <label
         tabIndex={0}
         htmlFor="fileInput"
-        className="w-fit text-slate-900 cursor-pointer font-bold p-1 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-fit text-foreground cursor-pointer font-bold p-1 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();

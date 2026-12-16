@@ -34,7 +34,7 @@ function App() {
         ></Controls>
         <section
           className={`w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center rounded-xl overflow-hidden ${
-            url ? "border" : "border-2 border-dashed border-gray-300"
+            url ? "border" : "border-2 border-dashed border-input"
           }`}
         >
           {url ? (

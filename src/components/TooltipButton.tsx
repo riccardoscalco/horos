@@ -31,7 +31,7 @@ export function TooltipButton({
             variant="secondary"
             className={cn(
               "rounded-full",
-              active && "bg-gray-900 text-white hover:bg-gray-700",
+              active && "bg-primary text-primary-foreground hover:bg-primary/90",
             )}
             aria-label={label}
             onClick={onClick}

@@ -10,7 +10,7 @@ interface Props {
 }
 
 const thumbStyle =
-  "block size-3 rounded-full bg-white border border-gray-300 hover:bg-gray-100 focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
+  "block size-3 rounded-full bg-background border border-input hover:bg-muted focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
 
 export const SliderDemo = ({
   defaultValue,
@@ -29,7 +29,7 @@ export const SliderDemo = ({
       step={step}
       onValueChange={onValueChange}
     >
-      <Slider.Track className="relative h-[3px] grow rounded-full bg-gray-200">
+      <Slider.Track className="relative h-1 grow rounded-full bg-muted">
         <Slider.Range className="absolute h-full rounded-full bg-primary" />
       </Slider.Track>
       <Slider.Thumb className={thumbStyle} aria-label={label} />

@@ -25,7 +25,7 @@ export const HslColorPicker = ({
   );
 
   const thumbStyle =
-    "block size-3 rounded-full bg-white border border-gray-300 hover:bg-gray-100 focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
+    "block size-3 rounded-full bg-background border border-input hover:bg-muted focus:shadow-[0_0_0_3px] focus:shadow-ring focus:outline-hidden";
 
   return (
     <form>
@@ -39,7 +39,7 @@ export const HslColorPicker = ({
         onValueChange={([h]) => onColorChange([h, saturation, lightness])}
       >
         <Slider.Track
-          className="relative h-[4px] grow rounded-full"
+          className="relative h-1 grow rounded-full"
           style={{
             background: `linear-gradient(to right, ${hueSeries(12)})`,
           }}
@@ -57,7 +57,7 @@ export const HslColorPicker = ({
         onValueChange={([s]) => onColorChange([hue, s, lightness])}
       >
         <Slider.Track
-          className="relative h-[4px] grow rounded-full"
+          className="relative h-1 grow rounded-full"
           style={{ background: saturationGradient }}
         ></Slider.Track>
         <Slider.Thumb className={thumbStyle} aria-label="Saturation" />
@@ -73,7 +73,7 @@ export const HslColorPicker = ({
         onValueChange={([l]) => onColorChange([hue, saturation, l])}
       >
         <Slider.Track
-          className="relative h-[4px] grow rounded-full"
+          className="relative h-1 grow rounded-full"
           style={{ background: lightnessGradient }}
         ></Slider.Track>
         <Slider.Thumb className={thumbStyle} aria-label="Lightness" />

@@ -46,12 +46,12 @@ const panelClass =
   "bg-card text-card-foreground border rounded-xl flex flex-col gap-3 p-4 portrait:flex-1 portrait:min-w-0";
 
 const textureButtonClass =
-  "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:border-none";
+  "rounded-full w-6 h-6 bg-cover bg-center focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
 
 const headingClass = "text-[11px] font-normal uppercase tracking-wider text-muted-foreground";
 
 const buttonClass =
-  "w-5 h-5 border border-gray-300 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
+  "w-5 h-5 border border-input focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
 
 const selectedClass = "outline-2 outline-offset-2 outline-primary";
 
@@ -101,6 +101,7 @@ export function Sidebar({
               className={cn(
                 "bg-black rounded-full",
                 buttonClass,
+                "border-black",
                 isSameColor(color, [0, 0, 0]) && selectedClass,
               )}
               aria-label="Black frame"
@@ -158,7 +159,7 @@ export function Sidebar({
           <div className="flex items-center gap-2">
             <button
               className={cn(
-                "rounded overflow-clip",
+                "rounded-md overflow-clip",
                 buttonClass,
                 isBackground(null) && selectedClass,
               )}
@@ -173,7 +174,7 @@ export function Sidebar({
             </button>
             <button
               className={cn(
-                "rounded bg-neutral-50",
+                "rounded-md bg-neutral-50",
                 buttonClass,
                 isBackground(LIGHT_BACKGROUND) && selectedClass,
               )}
@@ -186,8 +187,9 @@ export function Sidebar({
             ></button>
             <button
               className={cn(
-                "rounded bg-neutral-500",
+                "rounded-md bg-neutral-500",
                 buttonClass,
+                "border-neutral-500",
                 isBackground(DARK_BACKGROUND) && selectedClass,
               )}
               aria-label="Dark background"

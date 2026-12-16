@@ -22,13 +22,6 @@ body,
   height: 100vh;
 }
 
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-}
-
 .chessboard {
   background-color: #fbfbfb;
   background-image: linear-gradient(
@@ -61,7 +54,7 @@ body,
   --destructive: hsl(0 84.2% 60.2%);
   --destructive-foreground: hsl(210 20% 98%);
   --border: hsl(220 13% 91%);
-  --input: hsl(220 13% 91%);
+  --input: hsl(216 12% 84%);
   --ring: hsl(224 90.4% 60.1%);
   --chart-1: hsl(12 76% 61%);
   --chart-2: hsl(173 58% 39%);
