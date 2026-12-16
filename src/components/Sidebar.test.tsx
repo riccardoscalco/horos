@@ -29,14 +29,37 @@ describe("Sidebar", () => {
 
     expect(screen.getByRole("region", { name: "Frame" })).toBeTruthy();
     expect(screen.getByRole("region", { name: "Background" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Frame" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Background" })).toBeTruthy();
   });
 
-  it("titles the solid color and wood choices of the frame", () => {
+  it("titles the background color swatches", () => {
+    renderSidebar();
+    const background = screen.getByRole("region", { name: "Background" });
+
+    expect(
+      within(background).getByRole("heading", { name: "Color" }),
+    ).toBeTruthy();
+  });
+
+  it("puts the grain switch after the color sliders and before the image upload", () => {
+    renderSidebar();
+    const grain = screen.getByRole("switch", { name: "Grain" });
+
+    expect(
+      screen.getByRole("slider", { name: "Lightness" }).compareDocumentPosition(grain),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(
+      grain.compareDocumentPosition(screen.getByLabelText("Upload background image")),
+    ).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
+  it("titles the color and texture choices of the frame", () => {
     renderSidebar();
     const frame = screen.getByRole("region", { name: "Frame" });
 
-    expect(within(frame).getByRole("heading", { name: "Solid color" })).toBeTruthy();
-    expect(within(frame).getByRole("heading", { name: "Wood" })).toBeTruthy();
+    expect(within(frame).getByRole("heading", { name: "Color" })).toBeTruthy();
+    expect(within(frame).getByRole("heading", { name: "Texture" })).toBeTruthy();
   });
 
   it("names the eyedropper in a tooltip when the pointer rests on it", async () => {
@@ -75,7 +98,7 @@ describe("Sidebar", () => {
     it("widens the frame by one step when the width slider moves right", async () => {
       const { setFrameWidth } = renderSidebar();
 
-      screen.getByRole("slider", { name: "Frame width" }).focus();
+      screen.getByRole("slider", { name: "Width" }).focus();
       await userEvent.keyboard("{ArrowRight}");
 
       expect(setFrameWidth).toHaveBeenCalledWith(35);

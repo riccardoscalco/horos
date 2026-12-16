@@ -44,12 +44,14 @@ const LIGHT_BACKGROUND: [number, number, number] = [240, 0, 98];
 const DARK_BACKGROUND: [number, number, number] = [240, 0, 45];
 
 const panelClass =
-  "bg-card text-card-foreground border rounded-xl flex flex-col gap-3 p-4 portrait:flex-1 portrait:min-w-0";
+  "bg-card text-card-foreground border rounded-xl overflow-hidden flex flex-col gap-3 p-4 portrait:flex-1 portrait:min-w-0";
+
+// A light gray band across the top of the panel, edge to edge.
+const headingClass =
+  "-mx-4 -mt-4 px-4 py-1.5 bg-muted border-b text-[11px] font-medium uppercase tracking-wider text-muted-foreground";
 
 const textureButtonClass =
   "rounded-full w-6 h-6 bg-cover bg-center focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
-
-const headingClass = "text-xs font-normal uppercase tracking-wider text-muted-foreground";
 
 const subheadingClass = "text-xs font-normal text-muted-foreground";
 
@@ -93,14 +95,14 @@ export function Sidebar({
           min={10}
           max={70}
           step={5}
-          label="Frame width"
+          label="Width"
           onValueChange={([value]) => {
             setFrameWidth(value);
           }}
         ></SliderDemo>
         <Separator className="h-px bg-border"></Separator>
         <div className="flex flex-col gap-2">
-          <h3 className={subheadingClass}>Solid color</h3>
+          <h3 className={subheadingClass}>Color</h3>
           <div className="flex items-center gap-3 justify-between">
             <div className="flex items-center gap-2">
               <button
@@ -141,7 +143,7 @@ export function Sidebar({
         </div>
         <Separator className="h-px bg-border"></Separator>
         <div className="flex flex-col gap-2">
-          <h3 className={subheadingClass}>Wood</h3>
+          <h3 className={subheadingClass}>Texture</h3>
           <div className="flex flex-wrap items-center gap-2">
             {textures.map((texture) => (
               <button
@@ -167,52 +169,64 @@ export function Sidebar({
         <h2 id="background-heading" className={headingClass}>
           Background
         </h2>
-        <div className="flex items-center gap-3 justify-between">
-          <div className="flex items-center gap-2">
-            <button
-              className={cn(
-                "rounded-md overflow-clip",
-                buttonClass,
-                isBackground(null) && selectedClass,
-              )}
-              aria-label="Transparent background"
-              aria-pressed={isBackground(null)}
-              onClick={() => {
-                setBackgroundColor(null);
-                setBackgroundUrl(null);
-              }}
-            >
-              <TransparencyGridIcon className="w-full h-full"></TransparencyGridIcon>
-            </button>
-            <button
-              className={cn(
-                "rounded-md bg-neutral-50",
-                buttonClass,
-                isBackground(LIGHT_BACKGROUND) && selectedClass,
-              )}
-              aria-label="Light background"
-              aria-pressed={isBackground(LIGHT_BACKGROUND)}
-              onClick={() => {
-                setBackgroundColor(LIGHT_BACKGROUND);
-                setBackgroundUrl(null);
-              }}
-            ></button>
-            <button
-              className={cn(
-                "rounded-md bg-neutral-500",
-                buttonClass,
-                "border-neutral-500",
-                isBackground(DARK_BACKGROUND) && selectedClass,
-              )}
-              aria-label="Dark background"
-              aria-pressed={isBackground(DARK_BACKGROUND)}
-              onClick={() => {
-                setBackgroundColor(DARK_BACKGROUND);
-                setBackgroundUrl(null);
-              }}
-            ></button>
+        <div className="flex flex-col gap-2">
+          <h3 className={subheadingClass}>Color</h3>
+          <div className="flex items-center gap-3 justify-between">
+            <div className="flex items-center gap-2">
+              <button
+                className={cn(
+                  "rounded-md overflow-clip",
+                  buttonClass,
+                  isBackground(null) && selectedClass,
+                )}
+                aria-label="Transparent background"
+                aria-pressed={isBackground(null)}
+                onClick={() => {
+                  setBackgroundColor(null);
+                  setBackgroundUrl(null);
+                }}
+              >
+                <TransparencyGridIcon className="w-full h-full"></TransparencyGridIcon>
+              </button>
+              <button
+                className={cn(
+                  "rounded-md bg-neutral-50",
+                  buttonClass,
+                  isBackground(LIGHT_BACKGROUND) && selectedClass,
+                )}
+                aria-label="Light background"
+                aria-pressed={isBackground(LIGHT_BACKGROUND)}
+                onClick={() => {
+                  setBackgroundColor(LIGHT_BACKGROUND);
+                  setBackgroundUrl(null);
+                }}
+              ></button>
+              <button
+                className={cn(
+                  "rounded-md bg-neutral-500",
+                  buttonClass,
+                  "border-neutral-500",
+                  isBackground(DARK_BACKGROUND) && selectedClass,
+                )}
+                aria-label="Dark background"
+                aria-pressed={isBackground(DARK_BACKGROUND)}
+                onClick={() => {
+                  setBackgroundColor(DARK_BACKGROUND);
+                  setBackgroundUrl(null);
+                }}
+              ></button>
+            </div>
           </div>
         </div>
+        <HslColorPicker
+          hue={backgroundColor?.[0] ?? 0}
+          saturation={backgroundColor?.[1] ?? 50}
+          lightness={backgroundColor?.[2] ?? 50}
+          onColorChange={([h, s, l]) => {
+            setBackgroundColor([h, s, l]);
+            setBackgroundUrl(null);
+          }}
+        ></HslColorPicker>
         <Separator className="h-px bg-border"></Separator>
         <button
           type="button"
@@ -236,16 +250,6 @@ export function Sidebar({
             />
           </span>
         </button>
-        <Separator className="h-px bg-border"></Separator>
-        <HslColorPicker
-          hue={backgroundColor?.[0] ?? 0}
-          saturation={backgroundColor?.[1] ?? 50}
-          lightness={backgroundColor?.[2] ?? 50}
-          onColorChange={([h, s, l]) => {
-            setBackgroundColor([h, s, l]);
-            setBackgroundUrl(null);
-          }}
-        ></HslColorPicker>
         <Separator className="h-px bg-border"></Separator>
         <div className="mt-2 w-full h-20 bg-muted rounded-lg flex items-center justify-center overflow-hidden">
           <BackgroundUploader setUrl={setBackgroundUrl}></BackgroundUploader>
