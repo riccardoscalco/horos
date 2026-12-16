@@ -28,6 +28,7 @@ export function Controls({
         <TooltipButton
           label="Zoom out"
           side="bottom"
+          outline
           onClick={() => setScale(scale - 0.1)}
         >
           <ZoomOutIcon />
@@ -38,6 +39,7 @@ export function Controls({
         <TooltipButton
           label="Zoom in"
           side="bottom"
+          outline
           onClick={() => setScale(scale + 0.1)}
         >
           <ZoomInIcon />
@@ -46,6 +48,7 @@ export function Controls({
         <TooltipButton
           label="Center image"
           side="bottom"
+          outline
           onClick={() => setTranslate({ x: 0, y: 0 })}
         >
           <LocateFixedIcon />
@@ -55,6 +58,7 @@ export function Controls({
         <TooltipButton
           label="Remove image"
           side="bottom"
+          outline
           onClick={() => setUrl(null)}
         >
           <Trash2Icon />
