@@ -10,7 +10,7 @@ describe("FileUploader", () => {
     render(<FileUploader setUrl={vi.fn()} />);
 
     expect(
-      screen.getByText("Drag a file here or click to choose one."),
+      screen.getByText("Drop your artwork here"),
     ).toBeInTheDocument();
   });
 
@@ -27,7 +27,7 @@ describe("FileUploader", () => {
     const setUrl = vi.fn();
     render(<FileUploader setUrl={setUrl} />);
 
-    fireEvent.drop(screen.getByText("Drag a file here or click to choose one."), {
+    fireEvent.drop(screen.getByText("Drop your artwork here"), {
       dataTransfer: { files: [image] },
     });
 

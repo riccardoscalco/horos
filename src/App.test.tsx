@@ -15,7 +15,7 @@ describe("App", () => {
     render(<App />);
 
     expect(
-      screen.getByText("Drag a file here or click to choose one."),
+      screen.getByText("Drop your artwork here"),
     ).toBeInTheDocument();
   });
 
@@ -40,7 +40,7 @@ describe("App", () => {
     await userEvent.click(screen.getByRole("button", { name: "Remove image" }));
 
     expect(
-      screen.getByText("Drag a file here or click to choose one."),
+      screen.getByText("Drop your artwork here"),
     ).toBeInTheDocument();
   });
 
