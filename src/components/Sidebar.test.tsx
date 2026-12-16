@@ -43,16 +43,6 @@ describe("Sidebar", () => {
     );
   });
 
-  it("names the grain button in a tooltip when the pointer rests on it", async () => {
-    renderSidebar();
-
-    await userEvent.hover(screen.getByRole("button", { name: "Add grain texture" }));
-
-    expect(await screen.findByRole("tooltip")).toHaveTextContent(
-      "Add grain texture",
-    );
-  });
-
   it("offers to stop picking color while the eyedropper is on", async () => {
     const { activateEyeDropper } = renderSidebar({ isEyeDropperActive: true });
 
@@ -63,12 +53,12 @@ describe("Sidebar", () => {
     expect(activateEyeDropper).toHaveBeenCalledWith(false);
   });
 
-  it("offers to remove the grain texture while it is on", async () => {
+  it("shows the grain switch as on while the grain is on, and turns it off", async () => {
     const { setBackgroundNoise } = renderSidebar({ backgroundNoise: true });
+    const grain = screen.getByRole("switch", { name: "Grain" });
 
-    await userEvent.click(
-      screen.getByRole("button", { name: "Remove grain texture" }),
-    );
+    expect(grain).toHaveAttribute("aria-checked", "true");
+    await userEvent.click(grain);
 
     expect(setBackgroundNoise).toHaveBeenCalledWith(false);
   });
@@ -206,12 +196,12 @@ describe("Sidebar", () => {
       ).toHaveAttribute("aria-pressed", "false");
     });
 
-    it("turns on background noise when the dice button is clicked", async () => {
+    it("turns on background grain when the grain switch is clicked", async () => {
       const { setBackgroundNoise } = renderSidebar();
+      const grain = screen.getByRole("switch", { name: "Grain" });
 
-      await userEvent.click(
-        screen.getByRole("button", { name: "Add grain texture" }),
-      );
+      expect(grain).toHaveAttribute("aria-checked", "false");
+      await userEvent.click(grain);
 
       expect(setBackgroundNoise).toHaveBeenCalledWith(true);
     });

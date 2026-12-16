@@ -1,5 +1,5 @@
 import { TransparencyGridIcon } from "@radix-ui/react-icons";
-import { PipetteIcon, SprayCanIcon } from "lucide-react";
+import { PipetteIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { BackgroundUploader } from "./BackgroundUploader";
 import { HslColorPicker } from "./HslColorPicker";
@@ -204,15 +204,30 @@ export function Sidebar({
               }}
             ></button>
           </div>
-          <TooltipButton
-            label={backgroundNoise ? "Remove grain texture" : "Add grain texture"}
-            side="bottom"
-            active={backgroundNoise}
-            onClick={() => setBackgroundNoise(!backgroundNoise)}
-          >
-            <SprayCanIcon />
-          </TooltipButton>
         </div>
+        <Separator className="h-px bg-border"></Separator>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={backgroundNoise}
+          onClick={() => setBackgroundNoise(!backgroundNoise)}
+          className="flex items-center justify-between w-full text-xs text-muted-foreground rounded-md focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring"
+        >
+          <span>Grain</span>
+          <span
+            className={cn(
+              "relative h-4 w-7 rounded-full transition-colors",
+              backgroundNoise ? "bg-primary" : "bg-input",
+            )}
+          >
+            <span
+              className={cn(
+                "absolute top-0.5 left-0.5 size-3 rounded-full bg-background transition-transform",
+                backgroundNoise && "translate-x-3",
+              )}
+            />
+          </span>
+        </button>
         <Separator className="h-px bg-border"></Separator>
         <HslColorPicker
           hue={backgroundColor?.[0] ?? 0}
