@@ -30,12 +30,14 @@ export const DownloadButton = forwardRef<HTMLElement>((_, svgRef) => {
   }
 
   return (
+    // In a portrait screen the tools row is narrow: show the icon alone,
+    // keeping the words for screen readers.
     <Button
-      className="absolute bottom-3 right-3 rounded-full"
+      className="rounded-full portrait:w-9 portrait:px-0"
       onClick={() => downloadPng()}
     >
       <DownloadIcon></DownloadIcon>
-      Download PNG
+      <span className="portrait:sr-only">Download PNG</span>
     </Button>
   );
 });

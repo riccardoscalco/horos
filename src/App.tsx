@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import { version } from "../package.json";
 import { Canvas, type ShadowSide } from "./components/Canvas";
 import { Controls } from "./components/Controls";
-import { DownloadButton } from "./components/DownloadButton";
 import { EyeDropper } from "./components/EyeDropper";
 import { FileUploader } from "./components/FileUploader";
 import { Sidebar } from "./components/Sidebar";
@@ -29,16 +28,12 @@ function App() {
 
   return (
     <>
-      <div className="flex portrait:flex-col items-center-safe justify-center w-full h-full gap-5">
-        <Controls
-          setUrl={setUrl}
-          scale={scale}
-          setScale={setScale}
-          setTranslate={setTranslate}
-        ></Controls>
+      <div className="flex portrait:flex-col items-center-safe justify-center-safe w-full h-full gap-5">
         {/* In landscape a grid puts the panels beside the canvas, under the
-            header, so that their tops line up. */}
-        <div className="flex flex-col gap-2 landscape:grid landscape:grid-cols-[auto_auto] landscape:gap-x-5 landscape:items-start">
+            header, so that their tops line up. The panels span a last
+            stretchy row, so that however tall they are the tools stay right
+            under the canvas. */}
+        <div className="flex flex-col gap-2 landscape:grid landscape:grid-cols-[auto_auto] landscape:grid-rows-[auto_auto_auto_1fr] landscape:gap-x-5 landscape:items-start">
           <header className="flex items-center justify-between text-xs text-muted-foreground/70">
             <div className="flex items-center gap-1.5">
               <ImageIcon className="size-3.5" aria-hidden="true" />
@@ -63,7 +58,7 @@ function App() {
           >
             {url ? (
               <div
-                className="w-full h-full relative"
+                className="w-full h-full"
                 style={{ backgroundImage: "url()" }}
               >
                 <Canvas
@@ -79,13 +74,27 @@ function App() {
                   shadow={shadow}
                   ref={svgRef}
                 ></Canvas>
-                <DownloadButton ref={svgRef}></DownloadButton>
               </div>
             ) : (
               <FileUploader setUrl={setUrl}></FileUploader>
             )}
           </section>
-          <div className="landscape:col-start-2 landscape:row-start-2 portrait:mt-3">
+          {url ? (
+            <div className="landscape:col-start-1">
+              <Controls
+                setUrl={setUrl}
+                scale={scale}
+                setScale={setScale}
+                setTranslate={setTranslate}
+                svgRef={svgRef}
+              ></Controls>
+            </div>
+          ) : (
+            // Keep the room of the tools, so the layout does not jump when
+            // an image is uploaded.
+            <div className="landscape:col-start-1 h-9"></div>
+          )}
+          <div className="landscape:col-start-2 landscape:row-start-2 landscape:row-span-3 portrait:mt-3">
             <Sidebar
               color={color}
               setColor={setColor}

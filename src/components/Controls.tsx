@@ -4,70 +4,63 @@ import {
   ZoomOutIcon,
   Trash2Icon,
 } from "lucide-react";
-import { useSyncExternalStore } from "react";
-import { Separator } from "@/components/ui/separator";
+import { DownloadButton } from "./DownloadButton";
 import { TooltipButton } from "./TooltipButton";
 
-const portraitQuery = "(orientation: portrait)";
-
-// Buttons sit in a row above the canvas in portrait, in a column beside it
-// in landscape: show the tooltip where it does not cover another button.
-function useTooltipSide() {
-  const isPortrait = useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia(portraitQuery);
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(portraitQuery).matches,
-  );
-  return isPortrait ? "bottom" : "right";
-}
-
+// The tools for the uploaded image, in a row under the canvas: zoom and
+// centering on the left, removing and downloading on the right.
 export function Controls({
   setUrl,
   scale,
   setScale,
   setTranslate,
+  svgRef,
 }: {
   setUrl: React.Dispatch<React.SetStateAction<string | null>>;
   scale: number;
   setScale: React.Dispatch<React.SetStateAction<number>>;
   setTranslate: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>;
+  svgRef: React.RefObject<HTMLElement | null>;
 }) {
-  const side = useTooltipSide();
   return (
-    <div className="flex landscape:flex-col gap-2 items-center">
-      <TooltipButton
-        label="Zoom in"
-        side={side}
-        onClick={() => setScale(scale + 0.1)}
-      >
-        <ZoomInIcon></ZoomInIcon>
-      </TooltipButton>
-      <TooltipButton
-        label="Zoom out"
-        side={side}
-        onClick={() => setScale(scale - 0.1)}
-      >
-        <ZoomOutIcon></ZoomOutIcon>
-      </TooltipButton>
-      <Separator className="my-3 portrait:h-full portrait:w-px" />
-      <TooltipButton
-        label="Center image"
-        side={side}
-        onClick={() => setTranslate({ x: 0, y: 0 })}
-      >
-        <LocateFixedIcon />
-      </TooltipButton>
-      <Separator className="my-3 portrait:h-full portrait:w-px" />
-      <TooltipButton
-        label="Remove image"
-        side={side}
-        onClick={() => setUrl(null)}
-      >
-        <Trash2Icon />
-      </TooltipButton>
+    <div className="flex items-center justify-between gap-3">
+      <div className="flex items-center gap-1">
+        <TooltipButton
+          label="Zoom out"
+          side="bottom"
+          onClick={() => setScale(scale - 0.1)}
+        >
+          <ZoomOutIcon />
+        </TooltipButton>
+        <span className="w-10 text-center text-xs tabular-nums text-muted-foreground">
+          {Math.round(scale * 100)}%
+        </span>
+        <TooltipButton
+          label="Zoom in"
+          side="bottom"
+          onClick={() => setScale(scale + 0.1)}
+        >
+          <ZoomInIcon />
+        </TooltipButton>
+        <span aria-hidden="true" className="mx-2 h-5 w-px bg-border" />
+        <TooltipButton
+          label="Center image"
+          side="bottom"
+          onClick={() => setTranslate({ x: 0, y: 0 })}
+        >
+          <LocateFixedIcon />
+        </TooltipButton>
+      </div>
+      <div className="flex items-center gap-3">
+        <TooltipButton
+          label="Remove image"
+          side="bottom"
+          onClick={() => setUrl(null)}
+        >
+          <Trash2Icon />
+        </TooltipButton>
+        <DownloadButton ref={svgRef}></DownloadButton>
+      </div>
     </div>
   );
 }

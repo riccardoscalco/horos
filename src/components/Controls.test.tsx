@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { Controls } from "./Controls";
 
@@ -9,6 +10,7 @@ function renderControls(scale = 1) {
     scale,
     setScale: vi.fn(),
     setTranslate: vi.fn(),
+    svgRef: createRef<HTMLElement>(),
   };
   render(<Controls {...props} />);
   return props;
@@ -62,6 +64,20 @@ describe("Controls", () => {
 
     await userEvent.tab();
 
-    expect(await screen.findByRole("tooltip")).toHaveTextContent("Zoom in");
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Zoom out");
+  });
+
+  it("shows the zoom level as a percentage", () => {
+    renderControls(1.3000000000000003);
+
+    expect(screen.getByText("130%")).toBeInTheDocument();
+  });
+
+  it("offers to download the framed artwork", () => {
+    renderControls();
+
+    expect(
+      screen.getByRole("button", { name: "Download PNG" }),
+    ).toBeInTheDocument();
   });
 });

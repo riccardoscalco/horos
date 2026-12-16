@@ -19,6 +19,17 @@ describe("App", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows the image tools only once there is an image", async () => {
+    render(<App />);
+
+    expect(screen.queryByRole("button", { name: "Zoom in" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Download PNG" })).toBeNull();
+
+    await userEvent.upload(screen.getByLabelText("Choose a file"), image);
+
+    expect(screen.getByRole("button", { name: "Zoom in" })).toBeInTheDocument();
+  });
+
   it("shows the app name and links to the source code", () => {
     render(<App />);
 
