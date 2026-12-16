@@ -77,7 +77,11 @@ function App() {
           </header>
           <section
             className={`landscape:col-start-1 w-[80vw] h-[80vw] max-w-[80vh] max-h-[80vh] aspect-square chessboard flex items-center justify-center rounded-xl overflow-hidden ${
-              url ? "border" : "border-2 border-dashed border-input"
+              // With an image, the canvas is the only thing inside that takes
+              // focus: ring the section when it has it, as buttons are ringed.
+              url
+                ? "border has-[:focus-visible]:ring-3 has-[:focus-visible]:ring-ring"
+                : "border-2 border-dashed border-input"
             }`}
           >
             {url ? (

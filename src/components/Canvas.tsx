@@ -199,7 +199,10 @@ export const Canvas = forwardRef<HTMLElement, Props>(
       <div
         tabIndex={0}
         ref={containerRef}
-        className="w-full h-full flex items-center justify-center relative"
+        role="group"
+        aria-label="Artwork. Use the arrow keys to move it"
+        // The focus ring is drawn around the canvas, by the section holding it.
+        className="w-full h-full flex items-center justify-center relative focus-visible:outline-hidden"
       >
         {!imageSize && (
           // Hidden image to calculate dimensions before rendering the SVG

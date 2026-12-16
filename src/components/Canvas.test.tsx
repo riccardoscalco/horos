@@ -139,6 +139,16 @@ describe("Canvas", () => {
     ).toBeInTheDocument();
   });
 
+  it("tells keyboard users that the arrow keys move the image", () => {
+    renderCanvas();
+
+    expect(
+      screen.getByRole("group", {
+        name: "Artwork. Use the arrow keys to move it",
+      }),
+    ).toHaveAttribute("tabindex", "0");
+  });
+
   it("moves the image by 10 pixels when an arrow key is pressed", () => {
     const { setTranslate, container } = renderCanvas();
     loadArtwork();
