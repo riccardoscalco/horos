@@ -57,7 +57,7 @@ export const BackgroundUploader = ({ setUrl }: Props) => {
       <label
         tabIndex={0}
         htmlFor="backgroundInput"
-        className="w-fit text-foreground cursor-pointer font-bold p-1 rounded-md focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-full h-full flex flex-col items-center justify-center gap-1 text-center cursor-pointer rounded-lg hover:bg-background/60 transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -65,7 +65,15 @@ export const BackgroundUploader = ({ setUrl }: Props) => {
           }
         }}
       >
-        <ImagePlusIcon className="text-muted-foreground"></ImagePlusIcon>
+        <ImagePlusIcon className="size-5 text-muted-foreground"></ImagePlusIcon>
+        <span className="flex flex-col leading-tight">
+          <span className="text-xs font-medium text-foreground">
+            Upload image
+          </span>
+          <span className="text-[11px] text-muted-foreground">
+            or drop it here
+          </span>
+        </span>
       </label>
     </div>
   );
