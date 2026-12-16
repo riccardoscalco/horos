@@ -25,6 +25,8 @@ interface Props {
 const textureButtonClass =
   "rounded-full w-6 h-6 bg-cover bg-center border border-gray-200 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:border-none";
 
+const headingClass = "text-xs font-bold uppercase tracking-wider text-gray-600";
+
 const buttonClass =
   "w-5 h-5 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring";
 
@@ -41,7 +43,13 @@ export function Sidebar({
 }: Props) {
   return (
     <section className="font-mono landscape:w-48 flex landscape:flex-col gap-3">
-      <section className="bg-gray-300 flex flex-col gap-3 p-4 rounded-sm portrait:w-48">
+      <section
+        aria-labelledby="frame-heading"
+        className="bg-gray-300 flex flex-col gap-3 p-4 rounded-sm portrait:w-48"
+      >
+        <h2 id="frame-heading" className={headingClass}>
+          Frame
+        </h2>
         <SliderDemo
           defaultValue={30}
           min={10}
@@ -190,7 +198,13 @@ export function Sidebar({
           ></button>
         </div>
       </section>
-      <section className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm portrait:w-48">
+      <section
+        aria-labelledby="background-heading"
+        className="bg-gray-300 p-4 flex flex-col gap-3 rounded-sm portrait:w-48"
+      >
+        <h2 id="background-heading" className={headingClass}>
+          Background
+        </h2>
         <div className="flex items-center gap-3 justify-between">
           <div className="flex items-center gap-2">
             <button

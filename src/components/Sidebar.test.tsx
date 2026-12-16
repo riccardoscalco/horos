@@ -20,6 +20,13 @@ function renderSidebar() {
 }
 
 describe("Sidebar", () => {
+  it("labels the frame and background sections with a title", () => {
+    renderSidebar();
+
+    expect(screen.getByRole("region", { name: "Frame" })).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Background" })).toBeTruthy();
+  });
+
   describe("frame", () => {
     it("widens the frame by one step when the width slider moves right", async () => {
       const { setFrameWidth } = renderSidebar();
