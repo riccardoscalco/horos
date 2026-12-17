@@ -34,7 +34,7 @@ function App() {
 
   return (
     <>
-      <div className="flex portrait:flex-col items-center-safe justify-center-safe w-full h-full gap-5">
+      <div className="flex portrait:flex-col items-center-safe justify-center-safe w-full h-full portrait:h-auto portrait:min-h-full portrait:py-6 gap-5">
         {/* In landscape a grid puts the panels beside the canvas, under the
             header, so that their tops line up. The panels span a last
             stretchy row, so that however tall they are the tools stay right

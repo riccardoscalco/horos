@@ -130,7 +130,7 @@ export function Sidebar({
     !isSameColor(backgroundColor, DARK_BACKGROUND);
 
   return (
-    <section className="landscape:w-48 portrait:w-[80vw] portrait:max-w-[80vh] flex landscape:flex-col gap-3">
+    <section className="landscape:w-48 portrait:w-[80vw] portrait:max-w-[80vh] flex landscape:flex-col max-sm:flex-col sm:portrait:items-start gap-3">
       <section aria-labelledby="frame-heading" className={panelClass}>
         <h2 id="frame-heading" className={headingClass}>
           Frame
@@ -218,8 +218,7 @@ export function Sidebar({
           <h3 id="shadow-heading" className={subheadingClass}>
             Shadow
           </h3>
-          {/* Four round buttons do not fit side by side in a portrait panel. */}
-          <div className="flex items-center justify-between portrait:grid portrait:grid-cols-2 portrait:justify-items-center portrait:gap-2">
+          <div className="flex items-center justify-between">
             {shadowSides.map(([side, label]) => (
               <TooltipButton
                 key={side}
