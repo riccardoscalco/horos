@@ -58,20 +58,31 @@ describe("Canvas", () => {
     );
   });
 
+  // The drop shadow of a frame piece, as "dx dy stdDeviation", or null.
+  const dropOf = (container: HTMLElement, piece: Element) => {
+    const id = piece.getAttribute("filter")?.match(/url\(#(.+)\)/)?.[1];
+    const drop = id && container.querySelector(`#${id} feDropShadow`);
+    return drop
+      ? ["dx", "dy", "stdDeviation"]
+          .map((name) => drop.getAttribute(name))
+          .join(" ")
+      : null;
+  };
+
   it.each([
-    ["left", "-30px 0px 15px"],
-    ["top", "0px -30px 15px"],
-    ["right", "30px 0px 15px"],
-    ["bottom", "0px 30px 15px"],
+    ["left", "-30 0 15"],
+    ["top", "0 -30 15"],
+    ["right", "30 0 15"],
+    ["bottom", "0 30 15"],
   ] as const)("casts the frame shadow to the %s", (shadow, offset) => {
     const { container } = renderCanvas({ shadow });
     loadArtwork();
 
     // The long shadow the frame casts on the background.
-    const styles = [...container.querySelectorAll("path")].map(
-      (piece) => piece.getAttribute("style") ?? "",
+    const drops = [...container.querySelectorAll("path")].map((piece) =>
+      dropOf(container, piece),
     );
-    expect(styles.some((style) => style.includes(offset))).toBe(true);
+    expect(drops).toContain(offset);
   });
 
   it.each(["left", "top", "right", "bottom"] as const)(
@@ -94,11 +105,9 @@ describe("Canvas", () => {
       expect(clip.querySelector("rect")).toHaveAttribute("width", String(w));
       expect(clip.querySelector("rect")).toHaveAttribute("height", String(h));
 
-      const shadowed = pieces.filter((piece) =>
-        piece.getAttribute("style")?.includes("drop-shadow"),
-      );
+      const shadowed = pieces.filter((piece) => dropOf(container, piece));
       const isCast = (piece: Element) =>
-        / (-?30|-?14)px/.test(piece.getAttribute("style")!);
+        /(^| )-?(30|14) /.test(dropOf(container, piece)!);
       expect(shadowed.filter(isCast)).toHaveLength(2);
       shadowed.forEach((piece) =>
         isCast(piece)

@@ -1,4 +1,11 @@
-import { useState, useEffect, useRef, useMemo, forwardRef } from "react";
+import {
+  useState,
+  useEffect,
+  useRef,
+  useMemo,
+  forwardRef,
+  Fragment,
+} from "react";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -433,24 +440,47 @@ export const Canvas = forwardRef<HTMLElement, Props>(
                       height={rescaledImageSize.height + 2 * frameWidth}
                     />
                   </clipPath>
+                  {/* SVG filters rather than CSS drop-shadow(), which WebKit,
+                      and so every browser on iOS, ignores on SVG elements. */}
                   {framePieces(shadow).map(([side, drop, cast], i) => (
-                    <path
-                      key={i}
-                      clipPath={drop && !cast ? "url(#frameClip)" : undefined}
-                      d={getFramePath(rescaledImageSize, side, frameWidth)}
-                      fill={
-                        typeof color === "string"
-                          ? `url(#woodTexture${side[0].toUpperCase()}${side.slice(1)})`
-                          : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
-                      }
-                      style={
-                        drop
-                          ? {
-                              filter: `drop-shadow(${drop[0]}px ${drop[1]}px ${drop[2]}px rgba(0, 0, 0, ${drop[3]}))`,
-                            }
-                          : undefined
-                      }
-                    ></path>
+                    <Fragment key={i}>
+                      {drop && (
+                        <filter
+                          id={`frameShadow${i}`}
+                          // sRGB as CSS drop-shadow() does: SVG filters blur
+                          // in linearRGB by default, which hardens the
+                          // shadow's edge.
+                          colorInterpolationFilters="sRGB"
+                          filterUnits="userSpaceOnUse"
+                          x={-100}
+                          y={-100}
+                          width={rescaledImageSize.width + 2 * frameWidth + 200}
+                          height={
+                            rescaledImageSize.height + 2 * frameWidth + 200
+                          }
+                        >
+                          <feDropShadow
+                            dx={drop[0]}
+                            dy={drop[1]}
+                            stdDeviation={drop[2]}
+                            floodColor="black"
+                            floodOpacity={drop[3]}
+                          />
+                        </filter>
+                      )}
+                      <path
+                        clipPath={
+                          drop && !cast ? "url(#frameClip)" : undefined
+                        }
+                        d={getFramePath(rescaledImageSize, side, frameWidth)}
+                        fill={
+                          typeof color === "string"
+                            ? `url(#woodTexture${side[0].toUpperCase()}${side.slice(1)})`
+                            : `rgb(${color[0]}, ${color[1]}, ${color[2]})`
+                        }
+                        filter={drop ? `url(#frameShadow${i})` : undefined}
+                      ></path>
+                    </Fragment>
                   ))}
                 </g>
               </g>
