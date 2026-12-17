@@ -70,10 +70,10 @@ describe("Canvas", () => {
   };
 
   it.each([
-    ["left", "-30 0 15"],
-    ["top", "0 -30 15"],
-    ["right", "30 0 15"],
-    ["bottom", "0 30 15"],
+    ["left", "-26 0 15"],
+    ["top", "0 -26 15"],
+    ["right", "26 0 15"],
+    ["bottom", "0 26 15"],
   ] as const)("casts the frame shadow to the %s", (shadow, offset) => {
     const { container } = renderCanvas({ shadow });
     loadArtwork();
@@ -107,7 +107,7 @@ describe("Canvas", () => {
 
       const shadowed = pieces.filter((piece) => dropOf(container, piece));
       const isCast = (piece: Element) =>
-        /(^| )-?(30|14) /.test(dropOf(container, piece)!);
+        /(^| )-?(26|10) /.test(dropOf(container, piece)!);
       expect(shadowed.filter(isCast)).toHaveLength(2);
       shadowed.forEach((piece) =>
         isCast(piece)
